@@ -63,4 +63,166 @@
   .timeline .item::before { content: ""; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; background: var(--accent2); border-radius: 50%; }
   .timeline .item small { color: var(--accent); }
 
-  .contact-box { background:
+  .contact-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 40px; text-align: center; }
+  .contact-box p { margin-bottom: 8px; }
+
+  footer { text-align: center; color: var(--muted); padding: 30px 0; font-size: 0.9rem; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero .photo { order: -1; max-width: 360px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">MARCO WILSON</div>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div>
+    <div class="label">Welcome to my portfolio</div>
+    <h1>MARCO<br>WILSON.</h1>
+    <p class="title">IT Support Specialist | Computer Technology Instructor | Aspiring SOC Analyst</p>
+    <p>I teach computer technology, build practical IT and Linux systems, and run my own businesses in Dar es Salaam, Tanzania. I'm working toward a career in cybersecurity and systems administration.</p>
+    <div class="buttons">
+      <a class="btn solid" href="#work">View my work</a>
+      <a class="btn" href="#contact">Let's connect</a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="pch_6ddc77.jpeg" alt="Portrait of MARCO WILSON">
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="label">Selected work</div>
+    <h2>Projects with purpose.</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Linux Server Deployment for PromisedLand.com</h3>
+        <p>A Linux server on AWS EC2 with dedicated storage, Samba file sharing, UFW firewall rules, Mutt, and scheduled cron maintenance. Each component was verified with command output.</p>
+        <div class="tags"><span>AWS EC2</span><span>Ubuntu</span><span>Samba</span><span>UFW</span><span>cron</span></div>
+        <a class="more" href="https://drive.google.com/file/d/1c7CL9VTbe29bHK3GOKeX7BjL-UUEnCB0/view?usp=sharing" target="_blank">Watch demo ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="num">02</div>
+        <h3>WilsonTech CCTV Installation</h3>
+        <p>Installation and maintenance of CCTV surveillance systems for homes and businesses, including camera placement, cabling, and system configuration.</p>
+        <div class="tags"><span>CCTV</span><span>Networking</span><span>Maintenance</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Duda Safaris Adventures</h3>
+        <p>A safari and adventure travel business that I founded and manage, covering trip planning, client coordination, and online presence.</p>
+        <div class="tags"><span>Business</span><span>Tourism</span><span>Digital presence</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="label">About</div>
+    <h2>Teaching, building, and learning.</h2>
+    <p>I am a Computer Technology teacher at St. Columba's Parish School in Dar es Salaam, where I have taught since 2023 and have led ICT work for the last three years. I bring a teacher's habit of explaining things clearly to my technical work.</p>
+    <p>I am currently studying toward a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide). My focus is Linux administration, networking, and security operations.</p>
+
+    <div class="stats">
+      <div class="stat"><b>10+</b><span>Years of teaching experience</span></div>
+      <div class="stat"><b>3+</b><span>Years of ICT experience</span></div>
+      <div class="stat"><b>3</b><span>Businesses and projects led</span></div>
+      <div class="stat"><b>6</b><span>Linux components verified</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="label">Experience</div>
+    <h2>Where I've worked.</h2>
+    <div class="timeline">
+      <div class="item">
+        <small>2023 — Present</small>
+        <h3>Computer Technology Teacher & ICT Lead</h3>
+        <p>St. Columba's Parish School, Upanga, Dar es Salaam</p>
+      </div>
+      <div class="item">
+        <small>2019 — 2022</small>
+        <h3>Geography and Civic & Moral Teacher</h3>
+        <p>Shalom Mission School</p>
+      </div>
+      <div class="item">
+        <small>2016 — 2018</small>
+        <h3>Teacher</h3>
+        <p>St. Columba Makongo</p>
+      </div>
+      <div class="item">
+        <small>2011 — 2015</small>
+        <h3>Class Teacher (Class 3) — Geography, History, Kiswahili</h3>
+        <p>East Africa International School</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="label">Education & certifications</div>
+    <h2>A foundation built through practice.</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Bachelor of Applied Science</h3>
+        <p>IT System Administration, Ensign College (BYU-Pathway Worldwide). In progress.</p>
+      </article>
+      <article class="card">
+        <h3>Diploma in Teaching</h3>
+        <p>Bunda Teachers Training College (TTC).</p>
+      </article>
+      <article class="card">
+        <h3>Technical certifications</h3>
+        <p>CompTIA Linux+ (XK0-006) prep, Microsoft SQL Server 2022, Cisco Networking Academy (Network Technician Career Path), Python (Coursera), OSHA (NOSCH 1 & 2).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="label">Contact</div>
+      <h2>Let's build something together.</h2>
+      <p>I'm open to IT, Linux, networking, and cybersecurity opportunities, and to conversations about teaching and technology.</p>
+      <p>Email: <a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a></p>
+      <p>Phone: <a href="tel:+255785268770">+255 785 268 770</a></p>
+      <div class="buttons" style="justify-content:center;">
+        <a class="btn solid" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/dudasafarisadventures-bot" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 MARCO WILSON · Dar es Salaam, Tanzania</div>
+</footer>
+
+</body>
+</html>
