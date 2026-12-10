@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wilson Marco Kundya — IT Support, SOC &amp; Cybersecurity Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #0f1b15;
+      --bg-card: #16261e;
+      --bg-light: #eef1ee;
+      --accent: #b8e936;
+      --text-light: #f4f7f5;
+      --text-muted: #b7c6be;
+      --text-dark: #16221c;
+      --border-dark: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: rgba(15, 27, 21, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding: 64px 6%;
+      background:
+        radial-gradient(circle at top left, rgba(184, 233, 54, 0.14), transparent 45%),
+        linear-gradient(160deg, #0e1913 0%, #172b21 60%, #101e17 100%);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6.5vw, 78px);
+      line-height: 0.98;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 .highlight {
+      display: block;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-quote {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      max-width: 580px;
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--text-light);
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .showcase-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .profile-top img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .profile-top h2 {
+      font-size: 20px;
+    }
+
+    .profile-top p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mini-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .mini-item small {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .mini-item h3 {
+      font-size: 16px;
+      margin: 4px 0;
+    }
+
+    .mini-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    section {
+      padding: 76px 6%;
+    }
+
+    .section-light {
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .section-light .section-sub {
+      color: #43534b;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-light .section-kicker {
+      color: #26533b;
+      font-weight: 700;
+    }
+
+    h2.section-title {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      max-width: 680px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .section-light .card {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1px solid #d5ded9;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .section-light .card p {
+      color: #43534b;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(184, 233, 54, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-light .tag {
+      background: #e1efe7;
+      color: #1f4d36;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 6%;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PORTFOLIO <span>&#8226;</span> 2026</div>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#lab">Lab &amp; SQL</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Learning by Building &#8226; IT Support &amp; SOC</div>
+        <h1>
+          Wilson Marco
+          <span class="highlight">Kundya.</span>
+        </h1>
+        <p class="hero-quote">Curiosity is my starting point. Evidence guides the next step.</p>
+        <p class="hero-sub">
+          IT Support Specialist, Computer Technology Instructor, and aspiring SOC Analyst
+          focused on practical system administration, network defense, databases, and
+          hands-on security labs in Dar es Salaam, Tanzania.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#work">Explore my work &#8599;</a>
+          <a class="btn-secondary" href="#contact">Let's connect &#8599;</a>
+        </div>
+      </div>
+
+      <aside class="showcase-frame">
+        <div class="profile-top">
+          <img src="profile.jpg" alt="Wilson Marco Kundya" />
+          <div>
+            <h2>Wilson Marco Kundya</h2>
+            <p>IT Support &#8226; Tech Instructor &#8226; Aspiring SOC Analyst</p>
+          </div>
+        </div>
+
+        <div class="mini-stack">
+          <div class="mini-item">
+            <small>01 &#8226; SYSTEMS &amp; SUPPORT</small>
+            <h3>IT Support &amp; Infrastructure</h3>
+            <p>Hardware troubleshooting, Windows &amp; Linux administration, and network support.</p>
+          </div>
+          <div class="mini-item">
+            <small>02 &#8226; SECURITY OPERATIONS</small>
+            <h3>SOC &amp; Threat Detection</h3>
+            <p>Log analysis, network visibility, and practical defense-focused lab exercises.</p>
+          </div>
+          <div class="mini-item">
+            <small>03 &#8226; DATA &amp; EDUCATION</small>
+            <h3>SQL Databases &amp; Tech Teaching</h3>
+            <p>T-SQL database design and teaching foundational computing skills.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="work" class="section-light">
+      <div class="section-kicker">02 / Selected Work</div>
+      <h2 class="section-title">Projects with purpose.</h2>
+      <p class="section-sub">
+        Practical work spanning database engineering, IT systems support, security labs,
+        and technical documentation.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>StudentGrades T-SQL Database</h3>
+          <p>
+            Relational database schema and SQL queries for managing student grade records
+            and reporting structured academic data.
+          </p>
+          <span class="tag">EC_IT143_W5.2_StudentGrades_wmk.sql</span>
+        </article>
+
+        <article class="card">
+          <h3>WardCommunity T-SQL Database</h3>
+          <p>
+            Multi-table SQL database design and data manipulation scripts organized for
+            community records and structured querying.
+          </p>
+          <span class="tag">EC_IT143_W5.2_WardCommunity_wmk.sql</span>
+        </article>
+
+        <article class="card">
+          <h3>IT Support &amp; Lab Portfolio</h3>
+          <p>
+            Hands-on work across Linux/Windows environments, networking fundamentals,
+            monitoring tools, and computer technology instruction.
+          </p>
+          <span class="tag">IT Support &#8226; SOC &#8226; Instructor</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-kicker">03 / About</div>
+      <h2 class="section-title">Security mindset. Defender's curiosity.</h2>
+      <p class="section-sub">
+        Based in Dar es Salaam, Tanzania, I combine hands-on IT support, computer technology
+        instruction, and ongoing cybersecurity &amp; IT studies to build reliable systems and
+        clear technical documentation.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>IT &amp; System Administration</h3>
+          <p>
+            Supporting user endpoints, configuring systems, and resolving technical issues
+            with structured troubleshooting.
+          </p>
+          <span class="tag">Windows &amp; Linux</span>
+        </div>
+
+        <div class="card">
+          <h3>Cybersecurity &amp; SOC Focus</h3>
+          <p>
+            Building practical skills in security monitoring, log review, network traffic
+            analysis, and defensive habits.
+          </p>
+          <span class="tag">Blue Team &amp; SOC</span>
+        </div>
+
+        <div class="card">
+          <h3>Teaching &amp; Mentorship</h3>
+          <p>
+            Breaking down computing, digital tools, and technology concepts clearly for
+            learners and students.
+          </p>
+          <span class="tag">Computer Technology</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab" class="section-light">
+      <div class="section-kicker">04 / Lab &amp; Evidence</div>
+      <h2 class="section-title">Hands-on practice &amp; SQL artifacts.</h2>
+      <p class="section-sub">
+        Explore my repository files and SQL scripts directly on GitHub to inspect how
+        queries and structures are written.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>SQL Scripts</h3>
+          <p>
+            Review <code>EC_IT143_W5.2_StudentGrades_wmk.sql</code> and
+            <code>EC_IT143_W5.2_WardCommunity_wmk.sql</code> inside this repository.
+          </p>
+          <a class="tag" href="https://github.com/dudasafarisadventures-bot/GitHub-portfolio" target="_blank" rel="noopener">
+            View on GitHub &#8599;
+          </a>
+        </div>
+
+        <div class="card">
+          <h3>Lab Notes &amp; 6.2 Module</h3>
+          <p>
+            Check the <code>EC_IT143_6.2</code> folder and repository commits for ongoing
+            technical coursework and lab updates.
+          </p>
+          <a class="tag" href="https://github.com/dudasafarisadventures-bot/GitHub-portfolio" target="_blank" rel="noopener">
+            Inspect Repository &#8599;
+          </a>
+        </div>
+
+        <div class="card">
+          <h3>Continuous Growth</h3>
+          <p>
+            Expanding practical coverage across SOC operations, network defense, database
+            performance, and IT support workflows.
+          </p>
+          <span class="tag">2026 Portfolio</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-kicker">05 / Contact</div>
+      <div class="contact-box">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 10px;">Let's build something worth protecting.</h2>
+          <p class="section-sub" style="margin-bottom: 0;">
+            Open to IT support opportunities, SOC / cybersecurity learning collaborations,
+            and technical discussions.
+          </p>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4/" target="_blank" rel="noopener">
+            LinkedIn Profile &#8599;
+          </a>
+          <a class="btn-secondary" href="https://github.com/dudasafarisadventures-bot" target="_blank" rel="noopener">
+            GitHub Profile &#8599;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Wilson Marco Kundya &bull; Dar es Salaam, Tanzania &bull; Hosted on GitHub Pages
+  </footer>
+</body>
+</html>
