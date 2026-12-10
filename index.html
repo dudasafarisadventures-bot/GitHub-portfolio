@@ -3,75 +3,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARCO WILSON | Portfolio</title>
+<title>MARCO WILSON | Portfolio '26</title>
 <style>
   :root {
-    --bg: #0b1420;
-    --panel: #111d2d;
-    --line: #1f2f45;
-    --text: #e8edf3;
-    --muted: #9aa8ba;
-    --accent: #f2b544;
-    --accent2: #2a9d8f;
+    --bg: #071912;
+    --bg-grad: radial-gradient(circle at 75% 20%, #154932 0%, #0a2419 45%, #06150f 100%);
+    --panel: rgba(12, 36, 26, 0.88);
+    --panel-hover: rgba(18, 52, 37, 0.96);
+    --line: rgba(163, 230, 53, 0.22);
+    --line-strong: rgba(163, 230, 53, 0.55);
+    --text: #f3f8f5;
+    --muted: #a7c2b4;
+    --lime: #b8e936;
+    --lime-dark: #071912;
+    --mint: #34d399;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  a { color: var(--accent); text-decoration: none; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: var(--lime); text-decoration: none; }
   a:hover { text-decoration: underline; }
   img { max-width: 100%; display: block; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,20,32,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; flex-wrap: wrap; gap: 10px; }
-  nav .brand { font-weight: 700; color: var(--text); letter-spacing: 1px; }
-  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
-  nav ul a { color: var(--muted); font-size: 0.95rem; }
-  nav ul a:hover { color: var(--accent); text-decoration: none; }
+  /* Top bar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(6, 21, 15, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand-box { display: flex; align-items: center; gap: 12px; }
+  .badge-tag {
+    border: 1px solid var(--line-strong);
+    color: var(--lime);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
+  nav ul a {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  nav ul a:hover { color: var(--lime); text-decoration: none; }
 
-  .wrap { width: min(1080px, 92%); margin: 0 auto; }
-  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
-  .label { color: var(--accent); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 18px; }
-  h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .wrap { width: min(1120px, 92%); margin: 0 auto; }
+  section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    color: var(--lime);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.3rem);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h1 span.highlight { color: var(--lime); font-style: italic; }
+  h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); margin-bottom: 16px; }
+  h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--text); }
   p { color: var(--muted); margin-bottom: 14px; }
 
-  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; padding: 90px 0 80px; }
-  .hero .title { color: var(--accent2); font-weight: 600; margin: 12px 0 18px; }
-  .photo { border-radius: 16px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
-  .photo img { width: 100%; height: auto; object-fit: cover; }
-  .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .btn { display: inline-block; padding: 11px 22px; border-radius: 8px; font-weight: 600; border: 1px solid var(--accent); color: var(--accent); }
-  .btn.solid { background: var(--accent); color: #0b1420; }
-  .btn:hover { text-decoration: none; opacity: 0.85; }
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 44px;
+    align-items: center;
+    padding: 72px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lead-quote {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 12px;
+    max-width: 540px;
+  }
+  .hero-desc { max-width: 540px; font-size: 0.98rem; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; }
-  .card .num { color: var(--accent); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
-  .card p { flex-grow: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
-  .tags span { font-size: 0.78rem; background: #0b1420; border: 1px solid var(--line); color: var(--muted); padding: 4px 10px; border-radius: 20px; }
-  .card a.more { font-weight: 600; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+  .btn-lime {
+    background: var(--lime);
+    color: var(--lime-dark);
+    border: 1px solid var(--lime);
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+  .btn-lime:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
 
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 30px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-align: center; }
-  .stat b { display: block; font-size: 1.8rem; color: var(--accent); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--lime); background: rgba(184, 233, 54, 0.08); text-decoration: none; }
+
+  /* Monitor / Console Showcase Card */
+  .console-frame {
+    background: #1a2420;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .console-screen {
+    background: #091d14;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .console-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); display: block; opacity: 0.7; }
+
+  .console-body {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .mini-modules { display: flex; flex-direction: column; gap: 10px; }
+  .mod-btn {
+    text-align: left;
+    background: rgba(16, 48, 34, 0.85);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--lime);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .mod-btn:hover, .mod-btn.active {
+    background: rgba(184, 233, 54, 0.14);
+    border-color: var(--lime);
+  }
+  .mod-btn small {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--lime);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .mod-btn strong { font-size: 0.9rem; display: block; margin-top: 2px; }
+
+  .portrait-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: #05110c;
+  }
+  .portrait-box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .portrait-caption {
+    padding: 8px 10px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: rgba(6, 20, 14, 0.95);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .console-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Interactive Expandable Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .card:hover { border-color: var(--line-strong); background: var(--panel-hover); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .num { color: var(--lime); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; }
+  .pill {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--mint);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 16px; }
+  .tags span {
+    font-size: 0.75rem;
+    background: rgba(6, 21, 15, 0.8);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .expand-btn {
+    margin-top: auto;
+    width: 100%;
+    background: rgba(184, 233, 54, 0.1);
+    color: var(--lime);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .expand-btn:hover { background: var(--lime); color: var(--lime-dark); }
+
+  .drawer {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 0.9rem;
+    color: var(--text);
+    animation: fadeIn 0.22s ease;
+  }
+  .drawer.open { display: block; }
+  .drawer ul { margin: 8px 0 12px 18px; color: var(--muted); }
+  .drawer li { margin-bottom: 5px; }
+  .drawer a.action-link {
+    display: inline-block;
+    margin-top: 4px;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stats & Timeline */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 28px; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat b { display: block; font-size: 1.8rem; color: var(--lime); }
   .stat span { color: var(--muted); font-size: 0.88rem; }
 
-  .timeline { border-left: 2px solid var(--line); padding-left: 24px; margin-top: 10px; }
-  .timeline .item { position: relative; margin-bottom: 28px; }
-  .timeline .item::before { content: ""; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; background: var(--accent2); border-radius: 50%; }
-  .timeline .item small { color: var(--accent); }
+  .timeline { border-left: 2px solid var(--line-strong); padding-left: 24px; margin-top: 14px; }
+  .timeline .item { position: relative; margin-bottom: 24px; }
+  .timeline .item::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background: var(--lime);
+    border-radius: 50%;
+  }
+  .timeline .item small { color: var(--lime); font-weight: 700; }
 
-  .contact-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 40px; text-align: center; }
+  /* Contact */
+  .contact-box {
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+  }
   .contact-box p { margin-bottom: 8px; }
 
-  footer { text-align: center; color: var(--muted); padding: 30px 0; font-size: 0.9rem; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 0;
+    font-size: 0.88rem;
+  }
 
-  @media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero .photo { order: -1; max-width: 360px; }
-    section { padding: 60px 0; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    .console-body { grid-template-columns: 1fr; }
+    .portrait-box img { height: 260px; }
+    section { padding: 58px 0; }
   }
 </style>
 </head>
@@ -79,94 +374,188 @@
 
 <nav>
   <div class="wrap">
-    <div class="brand">MARCO WILSON</div>
+    <div class="brand-box">
+      <span class="badge-tag">MW</span>
+      <span class="brand-sub">Portfolio '26 · Learning by Building / IT &amp; SOC</span>
+    </div>
     <ul>
-      <li><a href="#work">Work</a></li>
+      <li><a href="#work">Projects</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact">Let's connect</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero wrap">
   <div>
-    <div class="label">Welcome to my portfolio</div>
-    <h1>MARCO<br>WILSON.</h1>
-    <p class="title">IT Support Specialist | Computer Technology Instructor | Aspiring SOC Analyst</p>
-    <p>I teach computer technology, build practical IT and Linux systems, and run my own businesses in Dar es Salaam, Tanzania. I'm working toward a career in cybersecurity and systems administration.</p>
-    <div class="buttons">
-      <a class="btn solid" href="#work">View my work</a>
-      <a class="btn" href="#contact">Let's connect</a>
+    <div class="eyebrow">Dar es Salaam, Tanzania · IT Support &amp; SOC</div>
+    <h1>MARCO<br><span class="highlight">WILSON.</span></h1>
+    <p class="lead-quote">Curiosity is my starting point. Evidence guides the next step.</p>
+    <p class="hero-desc">
+      Computer Technology Instructor, IT Support Specialist, and aspiring SOC Analyst building hands-on Linux systems, network security labs, and practical tech ventures in Dar es Salaam.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-lime" href="#work">Explore my work ↗️</a>
+      <a class="btn-ghost" href="#contact">Let's connect ↗️</a>
     </div>
   </div>
-  <div class="photo">
-    <img src="pch_6ddc77.jpeg" alt="Portrait of MARCO WILSON">
+
+  <div class="console-frame">
+    <div class="console-screen">
+      <div class="console-top">
+        <span>Portfolio // 2026</span>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+      <div class="console-body">
+        <div class="mini-modules">
+          <button type="button" class="mod-btn active" onclick="selectLab('soc', this)">
+            <small>01 · SOC &amp; Logs</small>
+            <strong>Threat &amp; Log Analysis</strong>
+          </button>
+          <button type="button" class="mod-btn" onclick="selectLab('linux', this)">
+            <small>02 · Linux &amp; Cloud</small>
+            <strong>AWS EC2 &amp; Samba Lab</strong>
+          </button>
+          <button type="button" class="mod-btn" onclick="selectLab('cctv', this)">
+            <small>03 · Infrastructure</small>
+            <strong>CCTV &amp; Network Setup</strong>
+          </button>
+        </div>
+
+        <div class="portrait-box">
+          <img src="pch_1.jpeg" alt="Portrait of MARCO WILSON">
+          <div class="portrait-caption">
+            <span>MARCO WILSON</span>
+            <span style="color:var(--lime);">● ACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="lab-preview" style="margin-top:12px; padding:10px 12px; border-radius:8px; background:rgba(16,48,34,0.65); border:1px solid var(--line); font-size:0.84rem; color:var(--muted);">
+        <strong style="color:var(--lime);">SOC &amp; Logs:</strong> Practicing alert triage, log inspection, and endpoint/network visibility across Linux and Windows lab environments.
+      </div>
+
+      <div class="console-footer">
+        <span>Dar es Salaam</span>
+        <span>SysAdmin · SOC · ICT</span>
+      </div>
+    </div>
   </div>
 </header>
 
 <section id="work">
   <div class="wrap">
-    <div class="label">Selected work</div>
+    <div class="eyebrow">Selected Work</div>
     <h2>Projects with purpose.</h2>
+    <p>Click any button below to expand technical notes, deliverables, and links.</p>
+
     <div class="grid">
-
       <article class="card">
-        <div class="num">01</div>
+        <div class="card-top">
+          <span class="num">01</span>
+          <span class="pill">Verified Lab</span>
+        </div>
         <h3>Linux Server Deployment for PromisedLand.com</h3>
-        <p>A Linux server on AWS EC2 with dedicated storage, Samba file sharing, UFW firewall rules, Mutt, and scheduled cron maintenance. Each component was verified with command output.</p>
+        <p>Linux server on AWS EC2 with dedicated storage, Samba sharing, UFW firewall rules, Mutt, and cron automation.</p>
         <div class="tags"><span>AWS EC2</span><span>Ubuntu</span><span>Samba</span><span>UFW</span><span>cron</span></div>
-        <a class="more" href="https://drive.google.com/file/d/1c7CL9VTbe29bHK3GOKeX7BjL-UUEnCB0/view?usp=sharing" target="_blank">Watch demo ↗</a>
+        <button type="button" class="expand-btn" onclick="toggleDrawer('d-work-1', this)">
+          <span>Open deployment details</span>
+          <span>+</span>
+        </button>
+        <div id="d-work-1" class="drawer">
+          <strong>Verified Components:</strong>
+          <ul>
+            <li>Mounted storage volumes and configured Samba file shares.</li>
+            <li>Enforced host firewall rules with UFW and scheduled cron jobs.</li>
+            <li>Verified service status and command outputs during testing.</li>
+          </ul>
+          <a class="action-link" href="https://drive.google.com/file/d/1c7CL9VTbe29bHK3GOKeX7BjL-UUEnCB0/view?usp=sharing" target="_blank">Watch video demo ↗️</a>
+        </div>
       </article>
 
       <article class="card">
-        <div class="num">02</div>
+        <div class="card-top">
+          <span class="num">02</span>
+          <span class="pill">Field Service</span>
+        </div>
         <h3>WilsonTech CCTV Installation</h3>
-        <p>Installation and maintenance of CCTV surveillance systems for homes and businesses, including camera placement, cabling, and system configuration.</p>
-        <div class="tags"><span>CCTV</span><span>Networking</span><span>Maintenance</span></div>
+        <p>Surveillance camera deployment, cabling, and network configuration for homes, schools, and businesses.</p>
+        <div class="tags"><span>CCTV</span><span>Networking</span><span>Hardware</span></div>
+        <button type="button" class="expand-btn" onclick="toggleDrawer('d-work-2', this)">
+          <span>Open service scope</span>
+          <span>+</span>
+        </button>
+        <div id="d-work-2" class="drawer">
+          <strong>What I Handle:</strong>
+          <ul>
+            <li>Site survey, camera angles, and structured cable routing.</li>
+            <li>Recorder setup, local network access, and preventive maintenance.</li>
+            <li>PC hardware diagnostics, OS setup, and practical IT support.</li>
+          </ul>
+          <a class="action-link" href="#contact">Request IT or CCTV support →</a>
+        </div>
       </article>
 
       <article class="card">
-        <div class="num">03</div>
+        <div class="card-top">
+          <span class="num">03</span>
+          <span class="pill">Founder</span>
+        </div>
         <h3>Duda Safaris Adventures</h3>
-        <p>A safari and adventure travel business that I founded and manage, covering trip planning, client coordination, and online presence.</p>
-        <div class="tags"><span>Business</span><span>Tourism</span><span>Digital presence</span></div>
+        <p>Adventure and safari travel venture covering itinerary planning, client coordination, and digital outreach.</p>
+        <div class="tags"><span>Operations</span><span>Tourism</span><span>Web &amp; Social</span></div>
+        <button type="button" class="expand-btn" onclick="toggleDrawer('d-work-3', this)">
+          <span>Open venture overview</span>
+          <span>+</span>
+        </button>
+        <div id="d-work-3" class="drawer">
+          <strong>Key Responsibilities:</strong>
+          <ul>
+            <li>Client communication, trip planning, and operational coordination.</li>
+            <li>Digital branding, landing pages, and social media promotion.</li>
+          </ul>
+          <a class="action-link" href="#contact">Connect with Marco →</a>
+        </div>
       </article>
-
     </div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <div class="label">About</div>
+    <div class="eyebrow">About</div>
     <h2>Teaching, building, and learning.</h2>
-    <p>I am a Computer Technology teacher at St. Columba's Parish School in Dar es Salaam, where I have taught since 2023 and have led ICT work for the last three years. I bring a teacher's habit of explaining things clearly to my technical work.</p>
-    <p>I am currently studying toward a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide). My focus is Linux administration, networking, and security operations.</p>
+    <p>
+      I teach Computer Technology at St. Columba's Parish School in Dar es Salaam and lead ICT initiatives while building hands-on skills in Linux system administration, networking, and security operations.
+    </p>
+    <p>
+      Pursuing a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide) with a strong focus on cybersecurity and infrastructure reliability.
+    </p>
 
     <div class="stats">
-      <div class="stat"><b>10+</b><span>Years of teaching experience</span></div>
-      <div class="stat"><b>3+</b><span>Years of ICT experience</span></div>
-      <div class="stat"><b>3</b><span>Businesses and projects led</span></div>
-      <div class="stat"><b>6</b><span>Linux components verified</span></div>
+      <div class="stat"><b>10+</b><span>Years in education</span></div>
+      <div class="stat"><b>3+</b><span>Years in ICT &amp; support</span></div>
+      <div class="stat"><b>3</b><span>Active ventures &amp; projects</span></div>
+      <div class="stat"><b>6</b><span>Verified Linux server checks</span></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <div class="label">Experience</div>
+    <div class="eyebrow">Experience</div>
     <h2>Where I've worked.</h2>
     <div class="timeline">
       <div class="item">
-        <small>2023 — Present</small>
-        <h3>Computer Technology Teacher & ICT Lead</h3>
+        <small>2023 — PRESENT</small>
+        <h3>Computer Technology Teacher &amp; ICT Lead</h3>
         <p>St. Columba's Parish School, Upanga, Dar es Salaam</p>
       </div>
       <div class="item">
         <small>2019 — 2022</small>
-        <h3>Geography and Civic & Moral Teacher</h3>
+        <h3>Geography and Civic &amp; Moral Teacher</h3>
         <p>Shalom Mission School</p>
       </div>
       <div class="item">
@@ -176,29 +565,39 @@
       </div>
       <div class="item">
         <small>2011 — 2015</small>
-        <h3>Class Teacher (Class 3) — Geography, History, Kiswahili</h3>
+        <h3>Class Teacher — Geography, History, Kiswahili</h3>
         <p>East Africa International School</p>
       </div>
+    </div>
+    <button type="button" class="btn-ghost" onclick="toggleDrawer('d-exp', this)">
+      <span>Expand technical &amp; teaching highlights</span>
+      <span>+</span>
+    </button>
+    <div id="d-exp" class="drawer" style="background:var(--panel); padding:18px; border-radius:12px; border:1px solid var(--line);">
+      <ul>
+        <li>Teaching computer fundamentals, safe digital habits, introductory AI, and hands-on lab concepts.</li>
+        <li>Troubleshooting desktops, laptops, local networks, and Linux/Windows lab environments.</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section id="education">
   <div class="wrap">
-    <div class="label">Education & certifications</div>
+    <div class="eyebrow">Education &amp; Certifications</div>
     <h2>A foundation built through practice.</h2>
     <div class="grid">
       <article class="card">
         <h3>Bachelor of Applied Science</h3>
-        <p>IT System Administration, Ensign College (BYU-Pathway Worldwide). In progress.</p>
+        <p>IT System Administration (Cybersecurity focus), Ensign College (BYU-Pathway Worldwide). In progress.</p>
       </article>
       <article class="card">
         <h3>Diploma in Teaching</h3>
         <p>Bunda Teachers Training College (TTC).</p>
       </article>
       <article class="card">
-        <h3>Technical certifications</h3>
-        <p>CompTIA Linux+ (XK0-006) prep, Microsoft SQL Server 2022, Cisco Networking Academy (Network Technician Career Path), Python (Coursera), OSHA (NOSCH 1 & 2).</p>
+        <h3>Technical Certifications &amp; Labs</h3>
+        <p>CompTIA Linux+ prep, Microsoft SQL Server 2022, Cisco Networking Academy, Python, TryHackMe SOC &amp; Google Cybersecurity.</p>
       </article>
     </div>
   </div>
@@ -207,14 +606,14 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact-box">
-      <div class="label">Contact</div>
+      <div class="eyebrow">Contact</div>
       <h2>Let's build something together.</h2>
-      <p>I'm open to IT, Linux, networking, and cybersecurity opportunities, and to conversations about teaching and technology.</p>
+      <p>Open to IT Help Desk, Tier 1 SOC, Linux administration, and technical collaboration opportunities.</p>
       <p>Email: <a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a></p>
       <p>Phone: <a href="tel:+255785268770">+255 785 268 770</a></p>
-      <div class="buttons" style="justify-content:center;">
-        <a class="btn solid" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank">LinkedIn</a>
-        <a class="btn" href="https://github.com/dudasafarisadventures-bot" target="_blank">GitHub</a>
+      <div class="hero-actions" style="justify-content:center;">
+        <a class="btn-lime" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank">LinkedIn ↗️</a>
+        <a class="btn-ghost" href="https://github.com/dudasafarisadventures-bot" target="_blank">GitHub ↗️</a>
       </div>
     </div>
   </div>
@@ -223,6 +622,29 @@
 <footer>
   <div class="wrap">© 2026 MARCO WILSON · Dar es Salaam, Tanzania</div>
 </footer>
+
+<script>
+  const labNotes = {
+    soc: '<strong style="color:var(--lime);">SOC &amp; Logs:</strong> Practicing alert triage, log inspection, and endpoint/network visibility across Linux and Windows lab environments.',
+    linux: '<strong style="color:var(--lime);">AWS EC2 &amp; Samba Lab:</strong> Configured Ubuntu server storage, Samba shares, UFW firewall rules, and automated cron tasks.',
+    cctv: '<strong style="color:var(--lime);">CCTV &amp; Network Setup:</strong> Hands-on camera installation, cabling, and local network configuration for homes and institutions.'
+  };
+
+  function selectLab(key, btn) {
+    document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('lab-preview').innerHTML = labNotes[key];
+  }
+
+  function toggleDrawer(id, btn) {
+    const drawer = document.getElementById(id);
+    const isOpen = drawer.classList.toggle('open');
+    const symbolSpan = btn.querySelector('span:last-child');
+    if (symbolSpan) {
+      symbolSpan.textContent = isOpen ? '−' : '+';
+    }
+  }
+</script>
 
 </body>
 </html>
