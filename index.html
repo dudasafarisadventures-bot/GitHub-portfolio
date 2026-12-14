@@ -1,222 +1,194 @@
-<!DOCTYPE html>
+from pathlib import Path
+from PIL import Image
+import shutil, zipfile, os, re
+
+base = Path("/mnt/data/wilson_marco_portfolio")
+assets = base / "assets"
+assets.mkdir(parents=True, exist_ok=True)
+
+source_images = {
+    "ensign-technical-support-engineer.webp": "/mnt/data/itchet.webp",
+    "pathwayconnect-certificate.webp": "/mnt/data/pathway.webp",
+    "cisco-network-technician-career-path.webp": "/mnt/data/ntwk cht.webp",
+    "cisco-network-addressing-troubleshooting.webp": "/mnt/data/Screenshot 2026-11-26 175915.webp",
+    "linkedin-ai-grc-cyberary.webp": "/mnt/data/AI CYBE.webp",
+}
+for new_name, src in source_images.items():
+    shutil.copy2(src, assets / new_name)
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Target Reconnaissance | TechLab Penetration Test</title>
+<meta name="description" content="Wilson Marco Kundya — IT Support, System Administration, Networking, Cybersecurity and Computer Technology Education portfolio.">
+<meta name="theme-color" content="#071a16">
+<title>Wilson Marco Kundya | IT & Cybersecurity Portfolio</title>
 <style>
-  :root {
-    --bg: #0a0a0a;
-    --bg-grad: radial-gradient(circle at 75% 20%, #2a2112 0%, #121010 45%, #050505 100%);
-    --panel: rgba(20, 18, 14, 0.9);
-    --line: rgba(212, 175, 55, 0.22);
-    --line-strong: rgba(212, 175, 55, 0.6);
-    --gold: #d4af37;
-    --gold-bright: #f5c542;
-    --text: #f7f3e8;
-    --muted: #b8ab8a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg-grad);
-    background-attachment: fixed;
-    color: var(--text);
-    line-height: 1.65;
-    min-height: 100vh;
-  }
-  a { color: var(--gold); }
-  .wrap { width: min(960px, 92%); margin: 0 auto; }
-  nav {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
-  nav a:hover { color: var(--gold-bright); }
-  .doc-btn {
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    padding: 8px 14px;
-    color: var(--gold) !important;
-    font-weight: 700;
-    font-size: .85rem;
-  }
-  .doc-btn:hover { background: rgba(212, 175, 55, 0.1); }
-  .cover { width: 100%; border-radius: 14px; border: 1px solid var(--line); margin: 28px 0; }
-  .eyebrow { color: var(--gold); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
-  h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; margin: 8px 0 14px; }
-  h2 { font-size: 1.6rem; margin: 44px 0 14px; padding-top: 20px; border-top: 1px solid var(--line); }
-  h3 { font-size: 1.15rem; margin: 22px 0 8px; color: var(--gold); }
-  p { color: var(--muted); margin-bottom: 14px; }
-  code {
-    background: rgba(5, 5, 5, 0.85);
-    border: 1px solid var(--line);
-    padding: 2px 6px;
-    border-radius: 5px;
-    color: var(--text);
-    font-family: Consolas, monospace;
-    font-size: .9em;
-  }
-  pre {
-    background: #050505;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px;
-    overflow-x: auto;
-    margin: 12px 0 18px;
-  }
-  pre code { border: none; padding: 0; }
-  .figure { margin: 18px 0 24px; }
-  .figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
-  .figure figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; font-style: italic; }
-  .table-wrap { overflow-x: auto; margin: 14px 0 22px; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  th, td {
-    text-align: left;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--line);
-    font-size: .92rem;
-    vertical-align: top;
-  }
-  th { color: var(--gold); background: rgba(30, 26, 18, 0.95); }
-  td { color: var(--muted); }
-  .callout {
-    background: var(--panel);
-    border-left: 3px solid var(--gold);
-    border-radius: 8px;
-    padding: 14px 18px;
-    margin: 18px 0;
-    color: var(--text);
-  }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 40px 0;
-    font-size: .88rem;
-    border-top: 1px solid var(--line);
-    margin-top: 50px;
-  }
+:root{--bg:#071a16;--bg2:#0b2520;--panel:#102e27;--panel2:#14392f;--line:#285447;--text:#effaf5;--muted:#b0c9bf;--lime:#c7f36b;--mint:#5ee0b0;--gold:#e8c878;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:radial-gradient(circle at 85% 5%,#174638 0,transparent 28%),linear-gradient(145deg,var(--bg),#091f1a 55%,#06130f);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--lime);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit}.wrap{width:min(var(--max),92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:#061812eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.navinner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.brandmark{width:40px;height:40px;border:1px solid var(--lime);border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;font-weight:600}
+nav ul{display:flex;list-style:none;gap:20px;flex-wrap:wrap;padding:0;margin:0}nav a{color:#d5e8df;font-size:13px;font-weight:650}
+.hero{padding:84px 0 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:center;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px}h1 span{color:var(--lime)}h2{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-.035em;margin:0 0 14px}h3{font-size:19px;margin:0 0 8px}p{color:var(--muted);margin:0 0 14px}.intro{font-size:18px;max-width:690px;color:#d2e4dc}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:9px;font-size:14px;font-weight:800;border:1px solid var(--lime);cursor:pointer;transition:.2s}.btn.primary{background:var(--lime);color:#102018}.btn.secondary{color:var(--text);background:transparent;border-color:#52796b}.btn:hover{transform:translateY(-2px);text-decoration:none;filter:brightness(1.05)}
+.profile-card{background:linear-gradient(150deg,#163d31,#0a211b);border:1px solid #3d705d;border-radius:22px;padding:25px;box-shadow:0 24px 70px #0005}.profile-orb{height:220px;border-radius:15px;background:radial-gradient(circle at 50% 35%,#2f7259,#102d24 68%);display:grid;place-items:center;border:1px solid #4b806b}.monogram{width:132px;height:132px;border:2px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);font-size:42px;font-weight:900;letter-spacing:-.06em;box-shadow:0 0 0 12px #c7f36b12}.profile-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}.status{color:var(--mint);font-weight:800}
+section{padding:76px 0;border-bottom:1px solid var(--line)}.section-head{max-width:720px;margin-bottom:30px}.section-head p{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:linear-gradient(145deg,#123229eF,#0c251f);border:1px solid var(--line);border-radius:16px;padding:23px;min-width:0;transition:.2s}.card:hover{border-color:#8abf75;transform:translateY(-3px)}.card p{font-size:14px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.number{font-size:12px;color:var(--lime);font-weight:900;letter-spacing:.15em}.tag{border:1px solid #477263;color:#bce8d2;background:#153b30;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tags span{font-size:11px;color:#d2e4dc;background:#071b16;border:1px solid #284d40;border-radius:6px;padding:4px 8px}
+.details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.details summary{color:var(--lime);font-size:13px;font-weight:800;cursor:pointer}.details ul{padding-left:19px;color:var(--muted);font-size:13px}.details li{margin:6px 0}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:28px}.stat{background:#102e27;border:1px solid var(--line);border-radius:13px;padding:18px;text-align:center}.stat b{display:block;color:var(--lime);font-size:27px}.stat span{font-size:12px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}.skill-list{display:flex;flex-wrap:wrap;gap:10px}.skill-list span{border:1px solid #3c6c5a;background:#12372c;border-radius:8px;padding:8px 12px;color:#e0f2e9;font-size:13px}
+.timeline{border-left:2px solid #54846e;padding-left:23px;margin:18px 0}.job{position:relative;margin-bottom:24px}.job:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lime);left:-29px;top:8px}.job small{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.1em}.job h3{margin:4px 0}.job p{margin:0;font-size:14px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cert{overflow:hidden;padding:0}.cert img{width:100%;height:205px;object-fit:contain;background:#f4f5f4;padding:8px;cursor:zoom-in}.cert-info{padding:17px}.cert-info h3{font-size:15px}.cert-info p{font-size:12px;margin:0}
+.project-meta{font-size:12px;color:var(--mint);font-weight:800;margin:8px 0 10px}.report-link{display:inline-block;margin-top:7px;font-weight:800;font-size:13px}
+.contact{background:linear-gradient(145deg,#173e31,#0c241d);border:1px solid #4b8068;border-radius:20px;padding:34px;text-align:center}.contact p{margin:8px auto;max-width:680px}.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+footer{padding:28px 0;text-align:center;color:#91afa2;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal img{max-width:min(100%,1050px);max-height:88vh;object-fit:contain;background:#fff;border-radius:8px}.modal button{position:absolute;top:20px;right:24px;border:1px solid white;background:#10251e;color:white;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:55px}.grid,.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.statgrid{grid-template-columns:repeat(2,1fr)}nav ul{gap:12px}}
+@media(max-width:560px){.grid,.certs,.two-col{grid-template-columns:1fr}.navinner{padding:12px 0}nav ul{width:100%;padding-bottom:8px}.hero{padding:48px 0}.profile-orb{height:180px}section{padding:58px 0}.contact{padding:25px 18px}}
+@media print{nav,.hero-actions,.contact-links,.modal{display:none!important}body{background:#fff;color:#111}.wrap{width:100%}section{padding:20px 0;border-color:#ddd;break-inside:avoid}.card,.stat,.profile-card,.contact{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none}.card p,p,.job p,.stat span{color:#333}a{color:#111}footer{color:#333}.hero{padding:20px 0}.profile-orb{display:none}}
 </style>
 </head>
 <body>
+<nav><div class="wrap navinner">
+  <a class="brand" href="#top"><span class="brandmark">WMK</span><span>WILSON MARCO KUNDYA<small>IT • SYSTEMS • CYBERSECURITY</small></span></a>
+  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
 
-<nav>
-  <a href="../../index.html">← Back to portfolio</a>
-  <a class="doc-btn" href="https://docs.google.com/document/d/1pKSBk3iGR2PaoJrkJBSnaeeRK1ws5FLd/edit?usp=sharing&ouid=109576018058509547089&rtpof=true&sd=true" target="_blank" rel="noopener">Open original Google Doc ↗</a>
-</nav>
+<header class="hero wrap" id="top">
+ <div>
+  <div class="eyebrow">Dar es Salaam, Tanzania · Open to professional opportunities</div>
+  <h1>Technology.<br><span>Built with purpose.</span></h1>
+  <p class="intro"><strong>Wilson Marco Kundya</strong> — Computer Technology Teacher, IT Support Technician and IT System Administration student developing practical experience in networking, Linux, cloud infrastructure and cybersecurity.</p>
+  <p>My approach combines hands-on troubleshooting, structured learning and clear technical communication. I build in labs, document the evidence and turn what I learn into practical solutions.</p>
+  <div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects ↗</a><a class="btn secondary" href="#contact">Contact me</a><button class="btn secondary" onclick="window.print()">Print / Save CV</button></div>
+ </div>
+ <aside class="profile-card"><div class="profile-orb"><div class="monogram">WMK</div></div><div class="profile-foot"><span>PERSONAL TECH PORTFOLIO · 2026</span><span class="status">● ACTIVE LEARNER</span></div><p style="margin:14px 0 0;font-size:13px">IT Support · Networking · Linux · Cybersecurity · Technology Education</p></aside>
+</header>
 
-<main class="wrap">
-  <img class="cover" src="cover-pentest.svg" alt="TechLab network reconnaissance diagram">
+<section id="about"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">01 / Professional profile</div><h2>Teaching, supporting and building with technology.</h2>
+ <p>I work at the intersection of education and information technology. I support computer learning environments, teach digital skills and continue developing my technical capability through college coursework and practical labs.</p></div>
+ <div class="statgrid">
+  <div class="stat"><b>10+</b><span>Years across teaching roles</span></div>
+  <div class="stat"><b>30</b><span>Approx. learners supported daily</span></div>
+  <div class="stat"><b>5</b><span>Certificates displayed</span></div>
+  <div class="stat"><b>2027</b><span>Expected degree completion</span></div>
+ </div>
+</div></section>
 
-  <div class="eyebrow">Penetration Test · IT 312 Cybersecurity Foundations</div>
-  <h1>Target Reconnaissance: TechLab Network</h1>
-  <p>As part of the Penetration Tester project, this report performs the first step of the Cyber Kill Chain (target reconnaissance) against the TechLab network. The objective was to identify which hosts exist on the TechLab subnet, determine which hosts expose the most services (and therefore the largest attack surface), and select the five most attractive targets for a follow-on engagement. All scanning was performed with the terminal version of Nmap on a Kali Linux virtual machine.</p>
+<section id="projects"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">02 / Selected technical work</div><h2>Projects and practical labs.</h2><p>Selected coursework and hands-on learning. Each project is presented with its scope, tools and evidence link where available.</p></div>
+ <div class="grid">
+  <article class="card"><div class="card-top"><span class="number">PROJECT 01</span><span class="tag">Cybersecurity · Recon</span></div><h3>TechLab Network — Nmap Target Reconnaissance</h3><p>IT 312 Cybersecurity Foundations project documenting host discovery, service enumeration and prioritisation of five systems in an authorised training subnet.</p><div class="project-meta">Nmap 7.95 · Kali Linux · TCP discovery · Service detection</div><div class="tags"><span>Network mapping</span><span>Port scanning</span><span>Attack surface</span><span>Evidence report</span></div>
+  <details class="details"><summary>View project summary</summary><ul><li>Mapped the assigned 172.29.16.0/20 training range and identified 95 live hosts.</li><li>Reviewed open ports and service versions to understand exposed attack surfaces.</li><li>Selected five priority systems for further authorised assessment based on exposure and strategic value.</li><li>Documented methodology, findings, screenshots and conclusions in a project report.</li></ul><p><strong>Ethical scope:</strong> This was a controlled course environment. The findings are presented for defensive learning and authorised testing only.</p></details>
+  <a class="report-link" href="https://docs.google.com/document/d/1pKSBk3iGR2PaoJrkJBSnaeeRK1ws5FLd/edit?usp=sharing" target="_blank" rel="noopener">Open full Nmap report ↗</a></article>
 
-  <h2>1. Overview</h2>
-  <p>A professional penetration tester uses the methods below during the reconnaissance process.</p>
+  <article class="card"><div class="card-top"><span class="number">PROJECT 02</span><span class="tag">Linux · Cloud</span></div><h3>PromisedLand.com Linux Server Deployment</h3><p>Linux deployment proposal and practical server configuration exercise for a secondary data-centre scenario.</p><div class="project-meta">Ubuntu · AWS EC2 · Samba · UFW · Storage · cron</div><div class="tags"><span>Linux administration</span><span>File sharing</span><span>Firewall</span><span>Automation</span></div><details class="details"><summary>View project scope</summary><ul><li>Configured department file shares using Samba.</li><li>Worked with mounted storage and the /mnt/promisedland_data location.</li><li>Applied host firewall rules and verified service status.</li><li>Used scheduled tasks and command-line checks to validate the deployment.</li></ul></details><a class="report-link" href="https://drive.google.com/file/d/1c7CL9VTbe29bHK3GOKeX7BjL-UUEnCB0/view?usp=sharing" target="_blank" rel="noopener">Watch deployment demo ↗</a></article>
 
-  <h3>1.1 What is Nmap?</h3>
-  <p>Nmap is a free, open source command line tool used to discover hosts and services on a computer network. It sends specially crafted packets to target IP addresses and analyzes the responses to determine which hosts are online, which ports are open, which services and versions are running on those ports, and in many cases which operating system the host runs.</p>
+  <article class="card"><div class="card-top"><span class="number">PROJECT 03</span><span class="tag">SOC · Practice lab</span></div><h3>Ubuntu + Metasploitable 2 Security Lab</h3><p>A personal learning environment for understanding Linux administration, network visibility, vulnerability concepts and defensive investigation.</p><div class="project-meta">Ubuntu Linux · Metasploitable 2 · Virtual lab</div><div class="tags"><span>Lab isolation</span><span>Linux CLI</span><span>Recon fundamentals</span><span>Security learning</span></div><details class="details"><summary>View learning objectives</summary><ul><li>Build and maintain an isolated virtual lab.</li><li>Understand host discovery, ports, services and security exposure.</li><li>Practise documenting observations and remediation ideas.</li><li>Keep all testing restricted to owned or explicitly authorised lab machines.</li></ul></details></article>
 
-  <h3>1.2 Version Used and How It Was Accessed</h3>
-  <p>I used Nmap version 7.95, which was pre-installed on the Kali Linux virtual machine provided for this course. I accessed the Kali VM through the school's browser-based Guacamole/Proxmox portal, logging in with my assigned student credentials. No separate installation was required.</p>
-  <figure class="figure">
-    <img src="screenshots/figure1.png" alt="Nmap 7.95 installed on the Kali VM">
-    <figcaption>Figure 1: Confirming Nmap 7.95 is installed on the Kali VM (dadventures@IT312-KALI-03).</figcaption>
-  </figure>
+  <article class="card"><div class="card-top"><span class="number">PROJECT 04</span><span class="tag">Networking</span></div><h3>Network Addressing & Troubleshooting</h3><p>Networking Academy learning focused on network addressing concepts and basic troubleshooting processes.</p><div class="project-meta">Cisco Networking Academy · TCP/IP fundamentals</div><div class="tags"><span>IP addressing</span><span>Basic troubleshooting</span><span>Network fundamentals</span></div></article>
 
-  <h3>1.3 Why the Terminal Version Matters</h3>
-  <p>Zenmap helps beginners because it visualizes results and offers pre-built scan profiles, but working professionals rarely use it. Terminal Nmap can be scripted and automated, since a real pentest often runs dozens of scans on a schedule as part of an automated toolchain, which Zenmap does not support. Most servers, cloud instances, and remote systems a tester connects to, including the Kali VM used here, have no graphical desktop, so command line fluency is the only way in. The terminal also exposes the complete set of Nmap's flags and timing controls immediately, whereas Zenmap hides many of them behind menus. Finally, terminal output can be redirected straight into a file (using <code>-oN</code>, <code>-oX</code>, or <code>-oA</code>), which is how I preserved evidence of my scans for this report.</p>
+  <article class="card"><div class="card-top"><span class="number">PROJECT 05</span><span class="tag">Data · SQL</span></div><h3>SQL Server Performance Analysis</h3><p>Coursework analysing query performance with indexes, execution plans and SQL Server Profiler in the AdventureWorks2022 database.</p><div class="project-meta">SQL Server 2022 · Indexes · Execution plans · Profiler</div><div class="tags"><span>Database analysis</span><span>Index Seek</span><span>Query performance</span></div></article>
 
-  <h2>2. Five Devices Selected for Further Attack</h2>
-  <p>After scanning the entire TechLab subnet and reviewing the open ports and services on the 95 live hosts discovered, I selected the following five machines as the highest-value and easiest targets for a follow-on penetration test.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>IP Address</th><th>Identity</th><th>Reason Selected</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>172.29.29.50</td><td>IT312-METASPLOITABLE-02</td><td>14 open ports including FTP, Telnet, SMB, MySQL, and an outdated UnrealIRCd 3.2.8.1 service, a version with a well known backdoor vulnerability.</td></tr>
-        <tr><td>172.29.29.51</td><td>Linux</td><td>Exposes the exact same 14 services as .50. Nmap's SSH host-key check flagged .50 and .51 as "possible duplicate hosts".</td></tr>
-        <tr><td>172.29.29.172</td><td>Windows host</td><td>Exposes RDP (port 3389) directly to the network, along with WSDAPI (5357).</td></tr>
-        <tr><td>172.29.29.221</td><td>Windows host</td><td>A second host with RDP exposed. Two independent RDP targets increase the odds of finding weak or reused credentials across the environment.</td></tr>
-        <tr><td>172.29.29.1</td><td>DNS server</td><td>Almost certainly the network gateway/DNS server. It has a lower attack surface, but infrastructure devices like this are high-value strategic targets, since compromising DNS can allow an attacker to redirect or intercept traffic for the entire subnet.</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <article class="card"><div class="card-top"><span class="number">PROJECT 06</span><span class="tag">IT Support</span></div><h3>Computer Lab Support & Digital Learning</h3><p>Supporting computer lab readiness, troubleshooting classroom technology and helping teachers and learners use computer applications and introductory AI tools.</p><div class="project-meta">PC hardware · Windows · Applications · AI literacy</div><div class="tags"><span>Technical support</span><span>Education</span><span>Hardware care</span></div></article>
+ </div>
+</div></section>
 
-  <h2>3. Scan Evidence</h2>
+<section id="skills"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">03 / Technical capabilities</div><h2>Skills I am developing and applying.</h2><p>These areas reflect my coursework, certificates and practical activities. Advanced proficiency is not implied.</p></div>
+ <div class="two-col">
+  <div class="card"><h3>Systems & IT Support</h3><div class="skill-list"><span>PC hardware diagnostics</span><span>Windows support</span><span>Ubuntu Linux</span><span>Software installation</span><span>VirtualBox</span><span>System administration</span></div></div>
+  <div class="card"><h3>Networking & Security</h3><div class="skill-list"><span>TCP/IP</span><span>IP addressing</span><span>Nmap</span><span>Network troubleshooting</span><span>Cybersecurity fundamentals</span><span>SOC learning</span></div></div>
+  <div class="card"><h3>Cloud & Infrastructure</h3><div class="skill-list"><span>AWS EC2 coursework</span><span>Samba</span><span>UFW</span><span>Linux storage</span><span>cron automation</span></div></div>
+  <div class="card"><h3>Data & Digital Tools</h3><div class="skill-list"><span>SQL Server</span><span>Python fundamentals</span><span>AI tools</span><span>Microsoft Office</span><span>Technical documentation</span></div></div>
+ </div>
+</div></section>
 
-  <h3>3.1 Identifying the TechLab Subnet</h3>
-  <p>The TechLab environment uses a /20 subnet mask. I first checked my own Kali VM's address using <code>ip a</code>, which returned <code>172.29.29.112</code>. A /20 mask groups the third octet into blocks of 16, so an address ending in .29 falls into the 16–31 block. This gives the subnet <code>172.29.16.0/20</code>, covering 172.29.16.0 through 172.29.31.255 (4,096 addresses).</p>
-  <figure class="figure">
-    <img src="screenshots/figure2.png" alt="Kali VM IP address">
-    <figcaption>Figure 2: Identifying my own address, 172.29.29.112.</figcaption>
-  </figure>
+<section id="experience"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">04 / Professional experience</div><h2>Experience in education and technology.</h2></div>
+ <div class="timeline">
+  <div class="job"><small>JANUARY 2025 — PRESENT</small><h3>Computer Teacher</h3><p>St. Columba’s Parish School, Upanga · Dar es Salaam, Tanzania</p><p>Teach computer skills, support computer lab operations, assist learners and help teachers develop confidence with basic computer applications and AI tools.</p></div>
+  <div class="job"><small>2018 — 2022</small><h3>Class Teacher</h3><p>Shalom Mission School</p><p>Classroom teaching, learner support and lesson preparation.</p></div>
+  <div class="job"><small>2014 — 2017</small><h3>Class Teacher</h3><p>East Africa International School</p><p>Classroom instruction and student development.</p></div>
+ </div>
+</div></section>
 
-  <h3>3.2 Full-Subnet Discovery Scan</h3>
-  <p>I scanned the full calculated range with the command below. My first attempt used standard ICMP ping, which stalled with an estimated 40+ minutes remaining and detected zero hosts, indicating the network was filtering ICMP echo requests. I adapted by re-running the discovery scan with TCP SYN probes against common service ports. This completed successfully and identified <strong>95 live hosts</strong> out of the 4,096 addresses in the /20 range.</p>
-  <pre><code>nmap -sn 172.29.16.0/20 -oN techlab_discovery.txt</code></pre>
-  <figure class="figure">
-    <img src="screenshots/figure3.png" alt="Full /20 discovery scan complete">
-    <figcaption>Figure 3: Full /20 discovery scan complete: 95 of 4,096 hosts.</figcaption>
-  </figure>
+<section id="certificates"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">05 / Certificates & credentials</div><h2>Learning backed by credentials.</h2><p>Select a certificate image to view it larger.</p></div>
+ <div class="certs">
+  <article class="card cert"><img src="assets/ensign-technical-support-engineer.webp" alt="Ensign College Technical Support Engineer certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>Technical Support Engineer</h3><p>Ensign College · Dated 17 October 2026</p></div></article>
+  <article class="card cert"><img src="assets/pathwayconnect-certificate.webp" alt="BYU-Pathway PathwayConnect certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>PathwayConnect Certificate</h3><p>BYU-Pathway Worldwide · 2026</p></div></article>
+  <article class="card cert"><img src="assets/cisco-network-technician-career-path.webp" alt="Cisco Network Technician Career Path Exam certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>Network Technician Career Path Exam</h3><p>Cisco Networking Academy · 10 June 2026</p></div></article>
+  <article class="card cert"><img src="assets/cisco-network-addressing-troubleshooting.webp" alt="Cisco Network Addressing and Basic Troubleshooting certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>Network Addressing and Basic Troubleshooting</h3><p>Cisco Networking Academy · 18 May 2026</p></div></article>
+  <article class="card cert"><img src="assets/linkedin-ai-grc-cyberary.webp" alt="LinkedIn Learning AI for GRC Analysts certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>AI for GRC Analysts</h3><p>LinkedIn Learning · Cyberary · 10 October 2026</p></div></article>
+ </div>
+</div></section>
 
-  <h3>3.3 Targets 1 and 2: 172.29.29.50 and 172.29.29.51</h3>
-  <p>A quick port scan revealed that 172.29.29.50 exposes 14 open TCP ports, including FTP, SSH, Telnet, SMTP, DNS, HTTP, SMB (139/445), MySQL, and NFS. This service footprint is typical of an intentionally vulnerable "Metasploitable" training image.</p>
-  <figure class="figure">
-    <img src="screenshots/figure4.png" alt="Detailed port scan of 172.29.29.50">
-    <figcaption>Figure 4: Detailed port scan of 172.29.29.50.</figcaption>
-  </figure>
-  <p>A deeper service-version scan (<code>-sV -sC</code>) confirmed that this host identifies itself as <strong>IT312-METASPLOITABLE-02</strong> and runs <strong>UnrealIRCd 3.2.8.1</strong> and <strong>Apache Tomcat 5.5</strong>. Both versions have publicly known vulnerabilities, which is what makes this host an attractive target.</p>
-  <pre><code>nmap -sV -sC 172.29.29.50</code></pre>
-  <figure class="figure">
-    <img src="screenshots/figure5.png" alt="Service-version scan">
-    <figcaption>Figure 5: Service-version scan identifying the host as IT312-METASPLOITABLE-02, running a vulnerable UnrealIRCd build and Apache Tomcat.</figcaption>
-  </figure>
-  <p>172.29.29.51 exposes the identical set of 14 services. Nmap's SSH host-key detection also flagged .50 and .51 as sharing the same SSH keys, which confirms they are cloned copies of the same vulnerable build.</p>
-  <figure class="figure">
-    <img src="screenshots/figure6.png" alt="172.29.29.51 exposing the same service set">
-    <figcaption>Figure 6: 172.29.29.51 exposing the same service set as .50.</figcaption>
-  </figure>
+<section id="cv"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">06 / Curriculum vitae</div><h2>Professional CV snapshot.</h2><p>This section is formatted for printing. Use the “Print / Save CV” button above and choose “Save as PDF” in your browser.</p></div>
+ <div class="card">
+  <h3>Wilson Marco Kundya</h3><p>Dar es Salaam, Tanzania · <a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a> · WhatsApp: <a href="https://wa.me/255740221000" target="_blank" rel="noopener">+255 740 221 000</a></p>
+  <h3>Professional Summary</h3><p>Computer Technology Teacher and IT support professional with experience in education and hands-on development in PC hardware, operating systems, networking, Linux system administration and cybersecurity fundamentals. Currently pursuing a Bachelor of Applied Science in IT System Administration at Ensign College through BYU-Pathway Worldwide.</p>
+  <h3>Education</h3><ul><li><strong>Bachelor of Applied Science, Information Technology — System Administration</strong>, Ensign College / BYU-Pathway Worldwide — In progress; expected September 2027.</li><li><strong>Diploma in Teaching</strong>, Bunda Teachers Training College.</li></ul>
+  <h3>Professional Experience</h3><ul><li>Computer Teacher, St. Columba’s Parish School, Upanga — January 2025 to present.</li><li>Class Teacher, Shalom Mission School — 2018 to 2022.</li><li>Class Teacher, East Africa International School — 2014 to 2017.</li></ul>
+  <h3>Selected Projects</h3><ul><li>Nmap network reconnaissance report — IT 312 Cybersecurity Foundations.</li><li>PromisedLand.com Linux server deployment — Ubuntu, AWS EC2 coursework, Samba, UFW and storage.</li><li>Ubuntu and Metasploitable 2 isolated cybersecurity practice lab.</li><li>SQL Server performance analysis using indexes, execution plans and Profiler.</li></ul>
+  <h3>Technical Skills</h3><p>PC hardware support · Windows · Ubuntu Linux · Networking fundamentals · Nmap · AWS EC2 coursework · Samba · UFW · SQL Server · Python fundamentals · AI tools · Technical documentation.</p>
+  <h3>Certificates</h3><p>Ensign College Technical Support Engineer · BYU-Pathway PathwayConnect · Cisco Network Technician Career Path Exam · Cisco Network Addressing and Basic Troubleshooting · LinkedIn Learning AI for GRC Analysts.</p>
+ </div>
+</div></section>
 
-  <h3>3.4 Targets 3 and 4: 172.29.29.172 and 172.29.29.221 (Windows RDP hosts)</h3>
-  <p>The subnet-wide quick scan also identified two Windows hosts with Remote Desktop Protocol (port 3389) exposed directly to the network. 172.29.29.172 additionally exposes WSDAPI on port 5357.</p>
-  <figure class="figure">
-    <img src="screenshots/figure7.png" alt="172.29.29.172 and 172.29.29.221">
-    <figcaption>Figure 7: 172.29.29.172 and 172.29.29.221.</figcaption>
-  </figure>
-
-  <h3>3.5 Target 5: 172.29.29.1 (DNS Server)</h3>
-  <p>172.29.29.1 responded on port 53 (domain) running Unbound, and is almost certainly the network's DNS resolver and likely gateway. The final detailed scan of all five chosen targets completed successfully, and Nmap's post-scan analysis reconfirmed the duplicate SSH host keys shared between .50 and .51.</p>
-  <figure class="figure">
-    <img src="screenshots/figure8.png" alt="172.29.29.1 DNS server">
-    <figcaption>Figure 8: 172.29.29.1.</figcaption>
-  </figure>
-
-  <h2>4. Conclusion</h2>
-  <p>This reconnaissance exercise mapped the TechLab /20 subnet, identifying 95 live hosts out of a possible 4,096 addresses. Five machines were selected as priority targets for a follow-on penetration test: two intentionally vulnerable Linux hosts (172.29.29.50 and .51) running outdated, exploitable services; two Windows hosts with RDP exposed to the network (172.29.29.172 and .221); and the network's DNS server (172.29.29.1) as a strategic infrastructure target.</p>
-  <div class="callout">This mirrors real-world reconnaissance, where an attacker prioritizes hosts by the size of their attack surface, the age and known vulnerabilities of their services, and their strategic value to the rest of the network. That is the reasoning applied above.</div>
-</main>
-
-<footer>
-  <div class="wrap">
-    Prepared by Wilson Marco Kundya · Ensign College / BYU-Pathway Worldwide · IT 312 Cybersecurity Foundations · June 2026<br>
-    <a href="https://docs.google.com/document/d/1pKSBk3iGR2PaoJrkJBSnaeeRK1ws5FLd/edit?usp=sharing&ouid=109576018058509547089&rtpof=true&sd=true" target="_blank" rel="noopener">View original Google Doc</a>
-  </div>
-</footer>
-
+<section id="contact"><div class="wrap"><div class="contact">
+ <div class="eyebrow">07 / Contact</div><h2>Let’s connect and solve problems.</h2><p>Open to opportunities in IT support, computer technology education, junior systems administration, networking and entry-level cybersecurity/SOC learning roles.</p>
+ <p><a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a></p>
+ <div class="contact-links"><a class="btn primary" href="mailto:wilsonmichael0014@gmail.com">Email me</a><a class="btn secondary" href="https://wa.me/255740221000" target="_blank" rel="noopener">WhatsApp</a><a class="btn secondary" href="https://www.linkedin.com/in/wilson-marco-a88862331" target="_blank" rel="noopener">LinkedIn</a><a class="btn secondary" href="https://github.com/dudasafarisadventures-bot" target="_blank" rel="noopener">GitHub</a></div>
+</div></div></section>
+<footer><div class="wrap">© 2026 Wilson Marco Kundya · Built as a professional IT portfolio · Dar es Salaam, Tanzania</div></footer>
+<div class="modal" id="imageModal" onclick="hideImage()"><button aria-label="Close certificate preview" onclick="hideImage()">×</button><img id="modalImage" alt="Certificate preview"></div>
+<script>
+function showImage(src){document.getElementById('modalImage').src=src;document.getElementById('imageModal').classList.add('show')}
+function hideImage(){document.getElementById('imageModal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideImage()});
+</script>
 </body>
-</html>
+</html>'''
+
+(base / "index.html").write_text(html, encoding="utf-8")
+readme = """# Wilson Marco Kundya — Portfolio Website
+
+## Files
+- `index.html` — complete responsive portfolio website
+- `assets/` — certificate images used by the website
+
+## Preview locally
+Open `index.html` in Chrome, Edge or Firefox.
+
+## Publish with GitHub Pages
+1. Create a GitHub repository (for example `wilson-marco-portfolio`).
+2. Upload `index.html` and the complete `assets` folder. Keep the folder structure unchanged.
+3. Open the repository Settings → Pages.
+4. Under Build and deployment, choose Deploy from a branch.
+5. Select `main` and `/ (root)`, then Save.
+6. Wait for GitHub Pages to publish the website and open the URL it provides.
+
+## Update before publishing
+- Confirm that the phone/WhatsApp number and LinkedIn/GitHub profile URLs are correct.
+- Add a professional headshot if desired (the current hero uses a WMK monogram, not a stock portrait).
+- Confirm that the Google Drive report and video links are accessible to visitors.
+- Add any additional certificates only when you have the actual certificate files.
+
+The website does not claim that the user is a certified SOC analyst or penetration tester. The cybersecurity items are described as coursework and controlled lab practice.
+"""
+(base / "README.md").write_text(readme, encoding="utf-8")
+
+zip_path = Path("/mnt/data/Wilson_Marco_Kundya_Portfolio_GitHub.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for f in base.rglob("*"):
+        if f.is_file():
+            z.write(f, f.relative_to(base.parent))
+print("Created:", base / "index.html")
+print("Bundle:", zip_path, "Size:", zip_path.stat().st_size)
