@@ -1,194 +1,172 @@
 from pathlib import Path
 from PIL import Image
-import shutil, zipfile, os, re
+import base64, re
 
-base = Path("/mnt/data/wilson_marco_portfolio")
-assets = base / "assets"
-assets.mkdir(parents=True, exist_ok=True)
+# Use the exact portrait uploaded in this turn.
+portrait = Image.open("/mnt/data/pichhh.webp").convert("RGB")
+portrait_out = Path("/mnt/data/wilson_marco_actual_portrait.webp")
+portrait.save(portrait_out, "WEBP", quality=92, method=6)
+portrait_data = "data:image/webp;base64," + base64.b64encode(portrait_out.read_bytes()).decode("ascii")
 
-source_images = {
-    "ensign-technical-support-engineer.webp": "/mnt/data/itchet.webp",
-    "pathwayconnect-certificate.webp": "/mnt/data/pathway.webp",
-    "cisco-network-technician-career-path.webp": "/mnt/data/ntwk cht.webp",
-    "cisco-network-addressing-troubleshooting.webp": "/mnt/data/Screenshot 2026-11-26 175915.webp",
-    "linkedin-ai-grc-cyberary.webp": "/mnt/data/AI CYBE.webp",
+clean = txt
+# Replace the current embedded hero portrait only; preserve every other section and link.
+clean, n = re.subn(
+    r'(<img class="hero-portrait" src=")data:image/[^"]+(" alt="Wilson Marco Kundya professional portrait">)',
+    lambda m: m.group(1) + portrait_data + m.group(2),
+    clean,
+    count=1
+)
+assert n == 1, "Could not locate the hero portrait image in the existing portfolio."
+
+# Replace the existing dark green/black palette with white, deep navy and restrained gold.
+override_css = r"""
+/* === CLEAN WHITE / NAVY / GOLD THEME === */
+:root{
+ --bg:#f7f9fc;--bg2:#ffffff;--panel:#ffffff;--panel2:#eef2f8;
+ --line:#d9e0ea;--text:#14233b;--muted:#59677b;
+ --lime:#c6a15a;--mint:#e3c987;--gold:#c6a15a;--max:1200px
 }
-for new_name, src in source_images.items():
-    shutil.copy2(src, assets / new_name)
-
-html = r'''<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Wilson Marco Kundya — IT Support, System Administration, Networking, Cybersecurity and Computer Technology Education portfolio.">
-<meta name="theme-color" content="#071a16">
-<title>Wilson Marco Kundya | IT & Cybersecurity Portfolio</title>
-<style>
-:root{--bg:#071a16;--bg2:#0b2520;--panel:#102e27;--panel2:#14392f;--line:#285447;--text:#effaf5;--muted:#b0c9bf;--lime:#c7f36b;--mint:#5ee0b0;--gold:#e8c878;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:radial-gradient(circle at 85% 5%,#174638 0,transparent 28%),linear-gradient(145deg,var(--bg),#091f1a 55%,#06130f);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-a{color:var(--lime);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit}.wrap{width:min(var(--max),92%);margin:auto}
-nav{position:sticky;top:0;z-index:20;background:#061812eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.navinner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.brandmark{width:40px;height:40px;border:1px solid var(--lime);border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;font-weight:600}
-nav ul{display:flex;list-style:none;gap:20px;flex-wrap:wrap;padding:0;margin:0}nav a{color:#d5e8df;font-size:13px;font-weight:650}
-.hero{padding:84px 0 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:center;border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
-h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px}h1 span{color:var(--lime)}h2{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-.035em;margin:0 0 14px}h3{font-size:19px;margin:0 0 8px}p{color:var(--muted);margin:0 0 14px}.intro{font-size:18px;max-width:690px;color:#d2e4dc}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:9px;font-size:14px;font-weight:800;border:1px solid var(--lime);cursor:pointer;transition:.2s}.btn.primary{background:var(--lime);color:#102018}.btn.secondary{color:var(--text);background:transparent;border-color:#52796b}.btn:hover{transform:translateY(-2px);text-decoration:none;filter:brightness(1.05)}
-.profile-card{background:linear-gradient(150deg,#163d31,#0a211b);border:1px solid #3d705d;border-radius:22px;padding:25px;box-shadow:0 24px 70px #0005}.profile-orb{height:220px;border-radius:15px;background:radial-gradient(circle at 50% 35%,#2f7259,#102d24 68%);display:grid;place-items:center;border:1px solid #4b806b}.monogram{width:132px;height:132px;border:2px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);font-size:42px;font-weight:900;letter-spacing:-.06em;box-shadow:0 0 0 12px #c7f36b12}.profile-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}.status{color:var(--mint);font-weight:800}
-section{padding:76px 0;border-bottom:1px solid var(--line)}.section-head{max-width:720px;margin-bottom:30px}.section-head p{font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:linear-gradient(145deg,#123229eF,#0c251f);border:1px solid var(--line);border-radius:16px;padding:23px;min-width:0;transition:.2s}.card:hover{border-color:#8abf75;transform:translateY(-3px)}.card p{font-size:14px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.number{font-size:12px;color:var(--lime);font-weight:900;letter-spacing:.15em}.tag{border:1px solid #477263;color:#bce8d2;background:#153b30;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tags span{font-size:11px;color:#d2e4dc;background:#071b16;border:1px solid #284d40;border-radius:6px;padding:4px 8px}
-.details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.details summary{color:var(--lime);font-size:13px;font-weight:800;cursor:pointer}.details ul{padding-left:19px;color:var(--muted);font-size:13px}.details li{margin:6px 0}
-.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:28px}.stat{background:#102e27;border:1px solid var(--line);border-radius:13px;padding:18px;text-align:center}.stat b{display:block;color:var(--lime);font-size:27px}.stat span{font-size:12px;color:var(--muted)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}.skill-list{display:flex;flex-wrap:wrap;gap:10px}.skill-list span{border:1px solid #3c6c5a;background:#12372c;border-radius:8px;padding:8px 12px;color:#e0f2e9;font-size:13px}
-.timeline{border-left:2px solid #54846e;padding-left:23px;margin:18px 0}.job{position:relative;margin-bottom:24px}.job:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lime);left:-29px;top:8px}.job small{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.1em}.job h3{margin:4px 0}.job p{margin:0;font-size:14px}
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cert{overflow:hidden;padding:0}.cert img{width:100%;height:205px;object-fit:contain;background:#f4f5f4;padding:8px;cursor:zoom-in}.cert-info{padding:17px}.cert-info h3{font-size:15px}.cert-info p{font-size:12px;margin:0}
-.project-meta{font-size:12px;color:var(--mint);font-weight:800;margin:8px 0 10px}.report-link{display:inline-block;margin-top:7px;font-weight:800;font-size:13px}
-.contact{background:linear-gradient(145deg,#173e31,#0c241d);border:1px solid #4b8068;border-radius:20px;padding:34px;text-align:center}.contact p{margin:8px auto;max-width:680px}.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-footer{padding:28px 0;text-align:center;color:#91afa2;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal img{max-width:min(100%,1050px);max-height:88vh;object-fit:contain;background:#fff;border-radius:8px}.modal button{position:absolute;top:20px;right:24px;border:1px solid white;background:#10251e;color:white;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:55px}.grid,.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.statgrid{grid-template-columns:repeat(2,1fr)}nav ul{gap:12px}}
-@media(max-width:560px){.grid,.certs,.two-col{grid-template-columns:1fr}.navinner{padding:12px 0}nav ul{width:100%;padding-bottom:8px}.hero{padding:48px 0}.profile-orb{height:180px}section{padding:58px 0}.contact{padding:25px 18px}}
-@media print{nav,.hero-actions,.contact-links,.modal{display:none!important}body{background:#fff;color:#111}.wrap{width:100%}section{padding:20px 0;border-color:#ddd;break-inside:avoid}.card,.stat,.profile-card,.contact{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none}.card p,p,.job p,.stat span{color:#333}a{color:#111}footer{color:#333}.hero{padding:20px 0}.profile-orb{display:none}}
-</style>
-</head>
-<body>
-<nav><div class="wrap navinner">
-  <a class="brand" href="#top"><span class="brandmark">WMK</span><span>WILSON MARCO KUNDYA<small>IT • SYSTEMS • CYBERSECURITY</small></span></a>
-  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul>
-</div></nav>
-
-<header class="hero wrap" id="top">
- <div>
-  <div class="eyebrow">Dar es Salaam, Tanzania · Open to professional opportunities</div>
-  <h1>Technology.<br><span>Built with purpose.</span></h1>
-  <p class="intro"><strong>Wilson Marco Kundya</strong> — Computer Technology Teacher, IT Support Technician and IT System Administration student developing practical experience in networking, Linux, cloud infrastructure and cybersecurity.</p>
-  <p>My approach combines hands-on troubleshooting, structured learning and clear technical communication. I build in labs, document the evidence and turn what I learn into practical solutions.</p>
-  <div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects ↗</a><a class="btn secondary" href="#contact">Contact me</a><button class="btn secondary" onclick="window.print()">Print / Save CV</button></div>
- </div>
- <aside class="profile-card"><div class="profile-orb"><div class="monogram">WMK</div></div><div class="profile-foot"><span>PERSONAL TECH PORTFOLIO · 2026</span><span class="status">● ACTIVE LEARNER</span></div><p style="margin:14px 0 0;font-size:13px">IT Support · Networking · Linux · Cybersecurity · Technology Education</p></aside>
-</header>
-
-<section id="about"><div class="wrap">
- <div class="section-head"><div class="eyebrow">01 / Professional profile</div><h2>Teaching, supporting and building with technology.</h2>
- <p>I work at the intersection of education and information technology. I support computer learning environments, teach digital skills and continue developing my technical capability through college coursework and practical labs.</p></div>
- <div class="statgrid">
-  <div class="stat"><b>10+</b><span>Years across teaching roles</span></div>
-  <div class="stat"><b>30</b><span>Approx. learners supported daily</span></div>
-  <div class="stat"><b>5</b><span>Certificates displayed</span></div>
-  <div class="stat"><b>2027</b><span>Expected degree completion</span></div>
- </div>
-</div></section>
-
-<section id="projects"><div class="wrap">
- <div class="section-head"><div class="eyebrow">02 / Selected technical work</div><h2>Projects and practical labs.</h2><p>Selected coursework and hands-on learning. Each project is presented with its scope, tools and evidence link where available.</p></div>
- <div class="grid">
-  <article class="card"><div class="card-top"><span class="number">PROJECT 01</span><span class="tag">Cybersecurity · Recon</span></div><h3>TechLab Network — Nmap Target Reconnaissance</h3><p>IT 312 Cybersecurity Foundations project documenting host discovery, service enumeration and prioritisation of five systems in an authorised training subnet.</p><div class="project-meta">Nmap 7.95 · Kali Linux · TCP discovery · Service detection</div><div class="tags"><span>Network mapping</span><span>Port scanning</span><span>Attack surface</span><span>Evidence report</span></div>
-  <details class="details"><summary>View project summary</summary><ul><li>Mapped the assigned 172.29.16.0/20 training range and identified 95 live hosts.</li><li>Reviewed open ports and service versions to understand exposed attack surfaces.</li><li>Selected five priority systems for further authorised assessment based on exposure and strategic value.</li><li>Documented methodology, findings, screenshots and conclusions in a project report.</li></ul><p><strong>Ethical scope:</strong> This was a controlled course environment. The findings are presented for defensive learning and authorised testing only.</p></details>
-  <a class="report-link" href="https://docs.google.com/document/d/1pKSBk3iGR2PaoJrkJBSnaeeRK1ws5FLd/edit?usp=sharing" target="_blank" rel="noopener">Open full Nmap report ↗</a></article>
-
-  <article class="card"><div class="card-top"><span class="number">PROJECT 02</span><span class="tag">Linux · Cloud</span></div><h3>PromisedLand.com Linux Server Deployment</h3><p>Linux deployment proposal and practical server configuration exercise for a secondary data-centre scenario.</p><div class="project-meta">Ubuntu · AWS EC2 · Samba · UFW · Storage · cron</div><div class="tags"><span>Linux administration</span><span>File sharing</span><span>Firewall</span><span>Automation</span></div><details class="details"><summary>View project scope</summary><ul><li>Configured department file shares using Samba.</li><li>Worked with mounted storage and the /mnt/promisedland_data location.</li><li>Applied host firewall rules and verified service status.</li><li>Used scheduled tasks and command-line checks to validate the deployment.</li></ul></details><a class="report-link" href="https://drive.google.com/file/d/1c7CL9VTbe29bHK3GOKeX7BjL-UUEnCB0/view?usp=sharing" target="_blank" rel="noopener">Watch deployment demo ↗</a></article>
-
-  <article class="card"><div class="card-top"><span class="number">PROJECT 03</span><span class="tag">SOC · Practice lab</span></div><h3>Ubuntu + Metasploitable 2 Security Lab</h3><p>A personal learning environment for understanding Linux administration, network visibility, vulnerability concepts and defensive investigation.</p><div class="project-meta">Ubuntu Linux · Metasploitable 2 · Virtual lab</div><div class="tags"><span>Lab isolation</span><span>Linux CLI</span><span>Recon fundamentals</span><span>Security learning</span></div><details class="details"><summary>View learning objectives</summary><ul><li>Build and maintain an isolated virtual lab.</li><li>Understand host discovery, ports, services and security exposure.</li><li>Practise documenting observations and remediation ideas.</li><li>Keep all testing restricted to owned or explicitly authorised lab machines.</li></ul></details></article>
-
-  <article class="card"><div class="card-top"><span class="number">PROJECT 04</span><span class="tag">Networking</span></div><h3>Network Addressing & Troubleshooting</h3><p>Networking Academy learning focused on network addressing concepts and basic troubleshooting processes.</p><div class="project-meta">Cisco Networking Academy · TCP/IP fundamentals</div><div class="tags"><span>IP addressing</span><span>Basic troubleshooting</span><span>Network fundamentals</span></div></article>
-
-  <article class="card"><div class="card-top"><span class="number">PROJECT 05</span><span class="tag">Data · SQL</span></div><h3>SQL Server Performance Analysis</h3><p>Coursework analysing query performance with indexes, execution plans and SQL Server Profiler in the AdventureWorks2022 database.</p><div class="project-meta">SQL Server 2022 · Indexes · Execution plans · Profiler</div><div class="tags"><span>Database analysis</span><span>Index Seek</span><span>Query performance</span></div></article>
-
-  <article class="card"><div class="card-top"><span class="number">PROJECT 06</span><span class="tag">IT Support</span></div><h3>Computer Lab Support & Digital Learning</h3><p>Supporting computer lab readiness, troubleshooting classroom technology and helping teachers and learners use computer applications and introductory AI tools.</p><div class="project-meta">PC hardware · Windows · Applications · AI literacy</div><div class="tags"><span>Technical support</span><span>Education</span><span>Hardware care</span></div></article>
- </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
- <div class="section-head"><div class="eyebrow">03 / Technical capabilities</div><h2>Skills I am developing and applying.</h2><p>These areas reflect my coursework, certificates and practical activities. Advanced proficiency is not implied.</p></div>
- <div class="two-col">
-  <div class="card"><h3>Systems & IT Support</h3><div class="skill-list"><span>PC hardware diagnostics</span><span>Windows support</span><span>Ubuntu Linux</span><span>Software installation</span><span>VirtualBox</span><span>System administration</span></div></div>
-  <div class="card"><h3>Networking & Security</h3><div class="skill-list"><span>TCP/IP</span><span>IP addressing</span><span>Nmap</span><span>Network troubleshooting</span><span>Cybersecurity fundamentals</span><span>SOC learning</span></div></div>
-  <div class="card"><h3>Cloud & Infrastructure</h3><div class="skill-list"><span>AWS EC2 coursework</span><span>Samba</span><span>UFW</span><span>Linux storage</span><span>cron automation</span></div></div>
-  <div class="card"><h3>Data & Digital Tools</h3><div class="skill-list"><span>SQL Server</span><span>Python fundamentals</span><span>AI tools</span><span>Microsoft Office</span><span>Technical documentation</span></div></div>
- </div>
-</div></section>
-
-<section id="experience"><div class="wrap">
- <div class="section-head"><div class="eyebrow">04 / Professional experience</div><h2>Experience in education and technology.</h2></div>
- <div class="timeline">
-  <div class="job"><small>JANUARY 2025 — PRESENT</small><h3>Computer Teacher</h3><p>St. Columba’s Parish School, Upanga · Dar es Salaam, Tanzania</p><p>Teach computer skills, support computer lab operations, assist learners and help teachers develop confidence with basic computer applications and AI tools.</p></div>
-  <div class="job"><small>2018 — 2022</small><h3>Class Teacher</h3><p>Shalom Mission School</p><p>Classroom teaching, learner support and lesson preparation.</p></div>
-  <div class="job"><small>2014 — 2017</small><h3>Class Teacher</h3><p>East Africa International School</p><p>Classroom instruction and student development.</p></div>
- </div>
-</div></section>
-
-<section id="certificates"><div class="wrap">
- <div class="section-head"><div class="eyebrow">05 / Certificates & credentials</div><h2>Learning backed by credentials.</h2><p>Select a certificate image to view it larger.</p></div>
- <div class="certs">
-  <article class="card cert"><img src="assets/ensign-technical-support-engineer.webp" alt="Ensign College Technical Support Engineer certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>Technical Support Engineer</h3><p>Ensign College · Dated 17 October 2026</p></div></article>
-  <article class="card cert"><img src="assets/pathwayconnect-certificate.webp" alt="BYU-Pathway PathwayConnect certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>PathwayConnect Certificate</h3><p>BYU-Pathway Worldwide · 2026</p></div></article>
-  <article class="card cert"><img src="assets/cisco-network-technician-career-path.webp" alt="Cisco Network Technician Career Path Exam certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>Network Technician Career Path Exam</h3><p>Cisco Networking Academy · 10 June 2026</p></div></article>
-  <article class="card cert"><img src="assets/cisco-network-addressing-troubleshooting.webp" alt="Cisco Network Addressing and Basic Troubleshooting certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>Network Addressing and Basic Troubleshooting</h3><p>Cisco Networking Academy · 18 May 2026</p></div></article>
-  <article class="card cert"><img src="assets/linkedin-ai-grc-cyberary.webp" alt="LinkedIn Learning AI for GRC Analysts certificate" onclick="showImage(this.src)"><div class="cert-info"><h3>AI for GRC Analysts</h3><p>LinkedIn Learning · Cyberary · 10 October 2026</p></div></article>
- </div>
-</div></section>
-
-<section id="cv"><div class="wrap">
- <div class="section-head"><div class="eyebrow">06 / Curriculum vitae</div><h2>Professional CV snapshot.</h2><p>This section is formatted for printing. Use the “Print / Save CV” button above and choose “Save as PDF” in your browser.</p></div>
- <div class="card">
-  <h3>Wilson Marco Kundya</h3><p>Dar es Salaam, Tanzania · <a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a> · WhatsApp: <a href="https://wa.me/255740221000" target="_blank" rel="noopener">+255 740 221 000</a></p>
-  <h3>Professional Summary</h3><p>Computer Technology Teacher and IT support professional with experience in education and hands-on development in PC hardware, operating systems, networking, Linux system administration and cybersecurity fundamentals. Currently pursuing a Bachelor of Applied Science in IT System Administration at Ensign College through BYU-Pathway Worldwide.</p>
-  <h3>Education</h3><ul><li><strong>Bachelor of Applied Science, Information Technology — System Administration</strong>, Ensign College / BYU-Pathway Worldwide — In progress; expected September 2027.</li><li><strong>Diploma in Teaching</strong>, Bunda Teachers Training College.</li></ul>
-  <h3>Professional Experience</h3><ul><li>Computer Teacher, St. Columba’s Parish School, Upanga — January 2025 to present.</li><li>Class Teacher, Shalom Mission School — 2018 to 2022.</li><li>Class Teacher, East Africa International School — 2014 to 2017.</li></ul>
-  <h3>Selected Projects</h3><ul><li>Nmap network reconnaissance report — IT 312 Cybersecurity Foundations.</li><li>PromisedLand.com Linux server deployment — Ubuntu, AWS EC2 coursework, Samba, UFW and storage.</li><li>Ubuntu and Metasploitable 2 isolated cybersecurity practice lab.</li><li>SQL Server performance analysis using indexes, execution plans and Profiler.</li></ul>
-  <h3>Technical Skills</h3><p>PC hardware support · Windows · Ubuntu Linux · Networking fundamentals · Nmap · AWS EC2 coursework · Samba · UFW · SQL Server · Python fundamentals · AI tools · Technical documentation.</p>
-  <h3>Certificates</h3><p>Ensign College Technical Support Engineer · BYU-Pathway PathwayConnect · Cisco Network Technician Career Path Exam · Cisco Network Addressing and Basic Troubleshooting · LinkedIn Learning AI for GRC Analysts.</p>
- </div>
-</div></section>
-
-<section id="contact"><div class="wrap"><div class="contact">
- <div class="eyebrow">07 / Contact</div><h2>Let’s connect and solve problems.</h2><p>Open to opportunities in IT support, computer technology education, junior systems administration, networking and entry-level cybersecurity/SOC learning roles.</p>
- <p><a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a></p>
- <div class="contact-links"><a class="btn primary" href="mailto:wilsonmichael0014@gmail.com">Email me</a><a class="btn secondary" href="https://wa.me/255740221000" target="_blank" rel="noopener">WhatsApp</a><a class="btn secondary" href="https://www.linkedin.com/in/wilson-marco-a88862331" target="_blank" rel="noopener">LinkedIn</a><a class="btn secondary" href="https://github.com/dudasafarisadventures-bot" target="_blank" rel="noopener">GitHub</a></div>
-</div></div></section>
-<footer><div class="wrap">© 2026 Wilson Marco Kundya · Built as a professional IT portfolio · Dar es Salaam, Tanzania</div></footer>
-<div class="modal" id="imageModal" onclick="hideImage()"><button aria-label="Close certificate preview" onclick="hideImage()">×</button><img id="modalImage" alt="Certificate preview"></div>
-<script>
-function showImage(src){document.getElementById('modalImage').src=src;document.getElementById('imageModal').classList.add('show')}
-function hideImage(){document.getElementById('imageModal').classList.remove('show')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideImage()});
-</script>
-</body>
-</html>'''
-
-(base / "index.html").write_text(html, encoding="utf-8")
-readme = """# Wilson Marco Kundya — Portfolio Website
-
-## Files
-- `index.html` — complete responsive portfolio website
-- `assets/` — certificate images used by the website
-
-## Preview locally
-Open `index.html` in Chrome, Edge or Firefox.
-
-## Publish with GitHub Pages
-1. Create a GitHub repository (for example `wilson-marco-portfolio`).
-2. Upload `index.html` and the complete `assets` folder. Keep the folder structure unchanged.
-3. Open the repository Settings → Pages.
-4. Under Build and deployment, choose Deploy from a branch.
-5. Select `main` and `/ (root)`, then Save.
-6. Wait for GitHub Pages to publish the website and open the URL it provides.
-
-## Update before publishing
-- Confirm that the phone/WhatsApp number and LinkedIn/GitHub profile URLs are correct.
-- Add a professional headshot if desired (the current hero uses a WMK monogram, not a stock portrait).
-- Confirm that the Google Drive report and video links are accessible to visitors.
-- Add any additional certificates only when you have the actual certificate files.
-
-The website does not claim that the user is a certified SOC analyst or penetration tester. The cybersecurity items are described as coursework and controlled lab practice.
+body{
+ background:#f7f9fc;color:#14233b;
+}
+a{color:#9a762f}
+a:hover{color:#6e521c}
+nav{
+ background:#10213bF2;border-bottom:1px solid #293d5c;
+}
+nav a{color:#f3f6fb}
+.brand{color:#fff}
+.brand small{color:#c3ccda}
+.brandmark{
+ background:#172d4d;border-color:#c6a15a;color:#f0d99f;
+}
+.hero{
+ background:linear-gradient(120deg,#ffffff 0%,#f5f7fb 64%,#e9eef6 100%);
+ border-bottom:1px solid #d9e0ea;
+}
+.eyebrow{color:#9a762f}
+h1{color:#10213b}
+h1 span{color:#b18a43}
+h2,h3{color:#14233b}
+p{color:#59677b}
+.intro{color:#34445c}
+.btn{border-color:#b18a43}
+.btn.primary{background:#c6a15a;color:#10213b}
+.btn.secondary{color:#14233b;background:#fff;border-color:#c7d0dd}
+.profile-card{
+ background:linear-gradient(145deg,#142b4b,#0c1930);
+ border:1px solid #c6a15a;
+ box-shadow:0 20px 50px #10213b24;
+}
+.profile-orb{
+ background:#e8edf5;border-color:#c6a15a;
+}
+.portrait-wrap{background:#e8edf5!important}
+.hero-portrait{
+ object-position:50% 17%;object-fit:cover;
+ filter:none;
+}
+.profile-foot{color:#d6deea}
+.status{color:#e6ca8a}
+section{
+ background:#ffffff;
+ border-bottom:1px solid #dce3ed;
+}
+section:nth-of-type(even){
+ background:#10213b;
+ color:#f4f6fa;
+}
+section:nth-of-type(even) h2,
+section:nth-of-type(even) h3{color:#f4f6fa}
+section:nth-of-type(even) p,
+section:nth-of-type(even) .section-head p,
+section:nth-of-type(even) .job p,
+section:nth-of-type(even) .details ul{color:#c5cfdd}
+section:nth-of-type(even) .eyebrow,
+section:nth-of-type(even) .number,
+section:nth-of-type(even) .job small{color:#e2c27e}
+section:nth-of-type(even) .card{
+ background:linear-gradient(145deg,#1b3151,#142744);
+ border-color:#344b6c;
+ box-shadow:0 12px 30px #07132630;
+}
+section:nth-of-type(even) .card p{color:#c5cfdd}
+section:nth-of-type(even) .tag{
+ background:#293b56;color:#f0d99f;border-color:#8b744a;
+}
+section:nth-of-type(even) .tags span{
+ background:#1a2e4b;color:#e7edf5;border-color:#425875;
+}
+section:nth-of-type(even) .details{border-color:#405571}
+section:nth-of-type(even) .details summary{color:#e7c987}
+section:nth-of-type(even) .stat{
+ background:#1a2e4b;border-color:#405571;
+}
+section:nth-of-type(even) .stat b{color:#e7c987}
+section:nth-of-type(even) .stat span{color:#c5cfdd}
+section:nth-of-type(even) .skill-list span{
+ background:#1a2e4b;color:#e7edf5;border-color:#425875;
+}
+section:nth-of-type(even) .timeline{border-color:#8b744a}
+.card{
+ background:#fff;border:1px solid #dce3ed;
+ box-shadow:0 10px 28px #14233b0c;
+}
+.card:hover{border-color:#c6a15a}
+.tag{
+ background:#f8f4eb;color:#8a692c;border-color:#dfcfaa;
+}
+.tags span{
+ color:#34445c;background:#f2f5f9;border-color:#d9e0ea;
+}
+.number{color:#9a762f}
+.stat{background:#f3f6fa;border-color:#d9e0ea}
+.stat b{color:#9a762f}
+.stat span{color:#59677b}
+.skill-list span{
+ border-color:#d9e0ea;background:#f3f6fa;color:#34445c;
+}
+.timeline{border-color:#c6a15a}
+.job:before{background:#c6a15a}
+.job small{color:#9a762f}
+.certs .cert{background:#fff}
+.cert img{background:#f2f4f7}
+.project-meta{color:#94702e}
+.contact{
+ background:linear-gradient(135deg,#142b4b,#0d1d35);
+ border:1px solid #c6a15a;
+}
+.contact h2{color:#fff}
+.contact p{color:#d4ddeb}
+.contact .btn.secondary{color:#fff;background:#172f50;border-color:#667b98}
+footer{background:#0c1b31;color:#c7d0dd}
+.modal{background:#071326ed}
+::selection{background:#c6a15a;color:#10213b}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+ outline:3px solid #c6a15a;outline-offset:3px
+}
+.hero:after{color:#b18a4310}
+@media print{
+ body{background:#fff;color:#111}
+ section:nth-of-type(even){background:#fff;color:#111}
+ section:nth-of-type(even) h2,section:nth-of-type(even) h3,
+ section:nth-of-type(even) p{color:#222}
+}
 """
-(base / "README.md").write_text(readme, encoding="utf-8")
+clean = clean.replace("</style>", override_css + "\n</style>", 1)
 
-zip_path = Path("/mnt/data/Wilson_Marco_Kundya_Portfolio_GitHub.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for f in base.rglob("*"):
-        if f.is_file():
-            z.write(f, f.relative_to(base.parent))
-print("Created:", base / "index.html")
-print("Bundle:", zip_path, "Size:", zip_path.stat().st_size)
+# Correct any remnants of green brand copy without deleting existing content.
+clean = clean.replace("IT • SYSTEMS • CYBERSECURITY", "IT • SYSTEMS • CYBERSECURITY")
+# Ensure file is a clean HTML document, not Python wrapper text.
+clean = clean[clean.find("<!DOCTYPE html>"):]
+last = clean.lower().rfind("</html>")
+clean = clean[:last + len("</html>")] if last >= 0 else clean
+
+out = Path("/mnt/data/Wilson_Marco_Kundya_Portfolio_CLEAN_White_Navy_Gold.html")
+out.write_text(clean, encoding="utf-8")
+print("Created:", out)
+print("Size:", round(out.stat().st_size / 1024), "KB")
+print("Portrait replaced:", "data:image/webp" in clean)
+print("Starts with:", clean[:30].replace("\n", " "))
+print("Ends with:", clean[-20:].replace("\n", " "))
+print("Python script leakage markers:", {k: (k in clean) for k in ["from pathlib import Path", "source_images =", "zipfile.ZipFile", "write_text(html"]})
