@@ -32,7 +32,6 @@
   a:hover { text-decoration: underline; }
   img { max-width: 100%; display: block; }
 
-  /* Top bar */
   nav {
     position: sticky;
     top: 0;
@@ -96,7 +95,6 @@
   h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--text); }
   p { color: var(--muted); margin-bottom: 14px; }
 
-  /* Hero */
   .hero {
     display: grid;
     grid-template-columns: 1.15fr 1fr;
@@ -113,7 +111,6 @@
     max-width: 540px;
   }
   .hero-desc { max-width: 540px; font-size: 0.98rem; }
-
   .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
   .btn-lime {
     background: var(--lime);
@@ -130,7 +127,6 @@
     transition: transform 0.15s ease, opacity 0.2s ease;
   }
   .btn-lime:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
-
   .btn-ghost {
     background: transparent;
     color: var(--text);
@@ -147,7 +143,6 @@
   }
   .btn-ghost:hover { border-color: var(--lime); background: rgba(184, 233, 54, 0.08); text-decoration: none; }
 
-  /* Monitor / Console Showcase Card */
   .console-frame {
     background: #1a2420;
     border: 2px solid rgba(255, 255, 255, 0.14);
@@ -175,7 +170,6 @@
   }
   .dots { display: flex; gap: 6px; }
   .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); display: block; opacity: 0.7; }
-
   .console-body {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -207,18 +201,13 @@
     font-weight: 700;
   }
   .mod-btn strong { font-size: 0.9rem; display: block; margin-top: 2px; }
-
   .portrait-box {
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid var(--line-strong);
     background: #05110c;
   }
-  .portrait-box img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-  }
+  .portrait-box img { width: 100%; height: 220px; object-fit: cover; }
   .portrait-caption {
     padding: 8px 10px;
     font-size: 0.72rem;
@@ -227,7 +216,6 @@
     display: flex;
     justify-content: space-between;
   }
-
   .console-footer {
     margin-top: 12px;
     padding-top: 10px;
@@ -240,7 +228,6 @@
     text-transform: uppercase;
   }
 
-  /* Interactive Expandable Cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
   .card {
     background: var(--panel);
@@ -276,7 +263,6 @@
     padding: 4px 10px;
     border-radius: 6px;
   }
-
   .expand-btn {
     margin-top: auto;
     width: 100%;
@@ -294,7 +280,6 @@
     transition: background 0.2s ease, color 0.2s ease;
   }
   .expand-btn:hover { background: var(--lime); color: var(--lime-dark); }
-
   .drawer {
     display: none;
     margin-top: 14px;
@@ -307,19 +292,12 @@
   .drawer.open { display: block; }
   .drawer ul { margin: 8px 0 12px 18px; color: var(--muted); }
   .drawer li { margin-bottom: 5px; }
-  .drawer a.action-link {
-    display: inline-block;
-    margin-top: 4px;
-    font-weight: 700;
-    color: var(--lime);
-  }
-
+  .drawer a.action-link { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--lime); }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Stats & Timeline */
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 28px; }
   .stat {
     background: var(--panel);
@@ -345,7 +323,6 @@
   }
   .timeline .item small { color: var(--lime); font-weight: 700; }
 
-  /* Contact */
   .contact-box {
     background: var(--panel);
     border: 1px solid var(--line-strong);
@@ -519,6 +496,17 @@
           <a class="action-link" href="#contact">Connect with Marco →</a>
         </div>
       </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="num">04</span>
+          <span class="pill">Penetration Test</span>
+        </div>
+        <h3>TechLab Target Reconnaissance</h3>
+        <p>Network reconnaissance ya subnet /20 kwa Nmap: hosts 95 zilizo hai, na targets tano zilizochaguliwa kwa attack surface.</p>
+        <div class="tags"><span>Nmap</span><span>Kali Linux</span><span>Recon</span><span>Cyber Kill Chain</span></div>
+        <a class="btn-ghost" href="projects/pentest-recon/index.html" style="justify-content:center; margin-top:auto;">Soma ripoti kamili →</a>
+      </article>
     </div>
   </div>
 </section>
@@ -568,16 +556,6 @@
         <h3>Class Teacher — Geography, History, Kiswahili</h3>
         <p>East Africa International School</p>
       </div>
-    </div>
-    <button type="button" class="btn-ghost" onclick="toggleDrawer('d-exp', this)">
-      <span>Expand technical &amp; teaching highlights</span>
-      <span>+</span>
-    </button>
-    <div id="d-exp" class="drawer" style="background:var(--panel); padding:18px; border-radius:12px; border:1px solid var(--line);">
-      <ul>
-        <li>Teaching computer fundamentals, safe digital habits, introductory AI, and hands-on lab concepts.</li>
-        <li>Troubleshooting desktops, laptops, local networks, and Linux/Windows lab environments.</li>
-      </ul>
     </div>
   </div>
 </section>
