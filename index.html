@@ -3,549 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARCO WILSON | Portfolio '26</title>
+<title>Target Reconnaissance | TechLab Penetration Test</title>
 <style>
   :root {
     --bg: #0a0a0a;
     --bg-grad: radial-gradient(circle at 75% 20%, #2a2112 0%, #121010 45%, #050505 100%);
     --panel: rgba(20, 18, 14, 0.9);
-    --panel-hover: rgba(34, 28, 16, 0.96);
     --line: rgba(212, 175, 55, 0.22);
     --line-strong: rgba(212, 175, 55, 0.6);
-    --text: #f7f3e8;
-    --muted: #b8ab8a;
     --gold: #d4af37;
     --gold-bright: #f5c542;
-    --gold-dark: #0a0a0a;
+    --text: #f7f3e8;
+    --muted: #b8ab8a;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg-grad);
     background-attachment: fixed;
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
     min-height: 100vh;
   }
-  a { color: var(--gold); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; display: block; }
-
+  a { color: var(--gold); }
+  .wrap { width: min(960px, 92%); margin: 0 auto; }
   nav {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(5, 5, 5, 0.92);
-    backdrop-filter: blur(10px);
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
-  }
-  nav .wrap {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 0;
     gap: 14px;
     flex-wrap: wrap;
   }
-  .brand-box { display: flex; align-items: center; gap: 12px; }
-  .badge-tag {
+  nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  nav a:hover { color: var(--gold-bright); }
+  .doc-btn {
     border: 1px solid var(--line-strong);
-    color: var(--gold);
-    font-size: 0.72rem;
+    border-radius: 6px;
+    padding: 8px 14px;
+    color: var(--gold) !important;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    text-transform: uppercase;
+    font-size: .85rem;
   }
-  .brand-sub {
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
-  nav ul a { color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
-  nav ul a:hover { color: var(--gold-bright); text-decoration: none; }
-
-  .wrap { width: min(1120px, 92%); margin: 0 auto; }
-  section { padding: 76px 0; border-bottom: 1px solid var(--line); }
-  .eyebrow {
-    color: var(--gold);
-    font-size: 0.78rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  h1 {
-    font-size: clamp(1.75rem, 3.4vw, 2.55rem);
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.015em;
-  }
-  h1 span.highlight { color: var(--gold); font-style: italic; }
-  h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); margin-bottom: 16px; }
-  h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--text); }
+  .doc-btn:hover { background: rgba(212, 175, 55, 0.1); }
+  .cover { width: 100%; border-radius: 14px; border: 1px solid var(--line); margin: 28px 0; }
+  .eyebrow { color: var(--gold); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+  h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; margin: 8px 0 14px; }
+  h2 { font-size: 1.6rem; margin: 44px 0 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.15rem; margin: 22px 0 8px; color: var(--gold); }
   p { color: var(--muted); margin-bottom: 14px; }
-
-  .hero {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 44px;
-    align-items: center;
-    padding: 72px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .lead-quote { font-size: 1.15rem; font-weight: 700; color: var(--text); margin: 18px 0 12px; max-width: 540px; }
-  .hero-desc { max-width: 540px; font-size: 0.98rem; }
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
-  .btn-gold {
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-    color: var(--gold-dark);
-    border: 1px solid var(--gold);
-    padding: 12px 22px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.15s ease, opacity 0.2s ease;
-  }
-  .btn-gold:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
-  .btn-ghost {
-    background: transparent;
+  code {
+    background: rgba(5, 5, 5, 0.85);
+    border: 1px solid var(--line);
+    padding: 2px 6px;
+    border-radius: 5px;
     color: var(--text);
-    border: 1px solid var(--line-strong);
-    padding: 12px 20px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    font-family: Consolas, monospace;
+    font-size: .9em;
   }
-  .btn-ghost:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.08); text-decoration: none; }
-
-  .console-frame {
-    background: #161410;
-    border: 2px solid rgba(212, 175, 55, 0.25);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-  }
-  .console-screen {
-    background: #0c0a06;
+  pre {
+    background: #050505;
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 18px;
+    padding: 14px;
+    overflow-x: auto;
+    margin: 12px 0 18px;
   }
-  .console-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.72rem;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-  .dots { display: flex; gap: 6px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: block; opacity: 0.7; }
-  .console-body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: center; }
-  .mini-modules { display: flex; flex-direction: column; gap: 10px; }
-  .mod-btn {
-    text-align: left;
-    background: rgba(30, 26, 18, 0.9);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--gold);
-    border-radius: 8px;
-    padding: 10px 12px;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .mod-btn:hover, .mod-btn.active { background: rgba(212, 175, 55, 0.14); border-color: var(--gold); }
-  .mod-btn small {
-    display: block;
-    font-size: 0.68rem;
-    color: var(--gold);
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .mod-btn strong { font-size: 0.9rem; display: block; margin-top: 2px; }
-  .portrait-box { border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); background: #050505; }
-  .portrait-box img { width: 100%; height: 220px; object-fit: cover; }
-  .portrait-caption {
-    padding: 8px 10px;
-    font-size: 0.72rem;
-    color: var(--muted);
-    background: rgba(5, 5, 5, 0.95);
-    display: flex;
-    justify-content: space-between;
-  }
-  .console-footer {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    color: var(--muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-  .card {
+  pre code { border: none; padding: 0; }
+  .figure { margin: 18px 0 24px; }
+  .figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+  .figure figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .table-wrap { overflow-x: auto; margin: 14px 0 22px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    border-radius: 10px;
+    overflow: hidden;
   }
-  .card:hover { border-color: var(--line-strong); background: var(--panel-hover); }
-  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .num { color: var(--gold); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; }
-  .pill {
-    font-size: 0.72rem;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    color: var(--gold-bright);
-    background: rgba(212, 175, 55, 0.1);
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: .92rem;
+    vertical-align: top;
   }
-  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 16px; }
-  .tags span {
-    font-size: 0.75rem;
-    background: rgba(5, 5, 5, 0.8);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    padding: 4px 10px;
-    border-radius: 6px;
-  }
-  .card-btn {
-    margin-top: auto;
-    width: 100%;
-    background: rgba(212, 175, 55, 0.1);
-    color: var(--gold);
-    border: 1px solid var(--line-strong);
+  th { color: var(--gold); background: rgba(30, 26, 18, 0.95); }
+  td { color: var(--muted); }
+  .callout {
+    background: var(--panel);
+    border-left: 3px solid var(--gold);
     border-radius: 8px;
-    padding: 10px 14px;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .card-btn:hover { background: var(--gold); color: var(--gold-dark); text-decoration: none; }
-
-  .drawer {
-    display: none;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--line-strong);
-    font-size: 0.9rem;
+    padding: 14px 18px;
+    margin: 18px 0;
     color: var(--text);
-    animation: fadeIn 0.22s ease;
   }
-  .drawer.open { display: block; }
-  .drawer ul { margin: 8px 0 12px 18px; color: var(--muted); }
-  .drawer li { margin-bottom: 5px; }
-  .drawer a.action-link { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--gold); }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 28px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-align: center; }
-  .stat b { display: block; font-size: 1.8rem; color: var(--gold); }
-  .stat span { color: var(--muted); font-size: 0.88rem; }
-
-  .timeline { border-left: 2px solid var(--line-strong); padding-left: 24px; margin-top: 14px; }
-  .timeline .item { position: relative; margin-bottom: 24px; }
-  .timeline .item::before {
-    content: "";
-    position: absolute;
-    left: -31px;
-    top: 6px;
-    width: 12px;
-    height: 12px;
-    background: var(--gold);
-    border-radius: 50%;
-  }
-  .timeline .item small { color: var(--gold); font-weight: 700; }
-
-  .contact-box { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 16px; padding: 40px; text-align: center; }
-  .contact-box p { margin-bottom: 8px; }
-
-  footer { text-align: center; color: var(--muted); padding: 28px 0; font-size: 0.88rem; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 48px; }
-    .console-body { grid-template-columns: 1fr; }
-    .portrait-box img { height: 260px; }
-    section { padding: 58px 0; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+    font-size: .88rem;
+    border-top: 1px solid var(--line);
+    margin-top: 50px;
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="wrap">
-    <div class="brand-box">
-      <span class="badge-tag">MW</span>
-      <span class="brand-sub">Portfolio '26 · Learning by Building / IT &amp; SOC</span>
-    </div>
-    <ul>
-      <li><a href="#work">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Let's connect</a></li>
-    </ul>
-  </div>
+  <a href="../../index.html">← Back to portfolio</a>
+  <a class="doc-btn" href="https://docs.google.com/document/d/1pKSBk3iGR2PaoJrkJBSnaeeRK1ws5FLd/edit?usp=sharing&ouid=109576018058509547089&rtpof=true&sd=true" target="_blank" rel="noopener">Open original Google Doc ↗</a>
 </nav>
 
-<header class="hero wrap">
-  <div>
-    <div class="eyebrow">Dar es Salaam, Tanzania · IT Support &amp; SOC</div>
-    <h1>MARCO<br><span class="highlight">WILSON.</span></h1>
-    <p class="lead-quote">Curiosity is my starting point. Evidence guides the next step.</p>
-    <p class="hero-desc">
-      Computer Technology Instructor, IT Support Specialist, and aspiring SOC Analyst building hands-on Linux systems, network security labs, and practical tech ventures in Dar es Salaam.
-    </p>
-    <div class="hero-actions">
-      <a class="btn-gold" href="#work">Explore my work ↗️</a>
-      <a class="btn-ghost" href="#contact">Let's connect ↗️</a>
-    </div>
+<main class="wrap">
+  <img class="cover" src="cover-pentest.svg" alt="TechLab network reconnaissance diagram">
+
+  <div class="eyebrow">Penetration Test · IT 312 Cybersecurity Foundations</div>
+  <h1>Target Reconnaissance: TechLab Network</h1>
+  <p>As part of the Penetration Tester project, this report performs the first step of the Cyber Kill Chain (target reconnaissance) against the TechLab network. The objective was to identify which hosts exist on the TechLab subnet, determine which hosts expose the most services (and therefore the largest attack surface), and select the five most attractive targets for a follow-on engagement. All scanning was performed with the terminal version of Nmap on a Kali Linux virtual machine.</p>
+
+  <h2>1. Overview</h2>
+  <p>A professional penetration tester uses the methods below during the reconnaissance process.</p>
+
+  <h3>1.1 What is Nmap?</h3>
+  <p>Nmap is a free, open source command line tool used to discover hosts and services on a computer network. It sends specially crafted packets to target IP addresses and analyzes the responses to determine which hosts are online, which ports are open, which services and versions are running on those ports, and in many cases which operating system the host runs.</p>
+
+  <h3>1.2 Version Used and How It Was Accessed</h3>
+  <p>I used Nmap version 7.95, which was pre-installed on the Kali Linux virtual machine provided for this course. I accessed the Kali VM through the school's browser-based Guacamole/Proxmox portal, logging in with my assigned student credentials. No separate installation was required.</p>
+  <figure class="figure">
+    <img src="screenshots/figure1.png" alt="Nmap 7.95 installed on the Kali VM">
+    <figcaption>Figure 1: Confirming Nmap 7.95 is installed on the Kali VM (dadventures@IT312-KALI-03).</figcaption>
+  </figure>
+
+  <h3>1.3 Why the Terminal Version Matters</h3>
+  <p>Zenmap helps beginners because it visualizes results and offers pre-built scan profiles, but working professionals rarely use it. Terminal Nmap can be scripted and automated, since a real pentest often runs dozens of scans on a schedule as part of an automated toolchain, which Zenmap does not support. Most servers, cloud instances, and remote systems a tester connects to, including the Kali VM used here, have no graphical desktop, so command line fluency is the only way in. The terminal also exposes the complete set of Nmap's flags and timing controls immediately, whereas Zenmap hides many of them behind menus. Finally, terminal output can be redirected straight into a file (using <code>-oN</code>, <code>-oX</code>, or <code>-oA</code>), which is how I preserved evidence of my scans for this report.</p>
+
+  <h2>2. Five Devices Selected for Further Attack</h2>
+  <p>After scanning the entire TechLab subnet and reviewing the open ports and services on the 95 live hosts discovered, I selected the following five machines as the highest-value and easiest targets for a follow-on penetration test.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>IP Address</th><th>Identity</th><th>Reason Selected</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>172.29.29.50</td><td>IT312-METASPLOITABLE-02</td><td>14 open ports including FTP, Telnet, SMB, MySQL, and an outdated UnrealIRCd 3.2.8.1 service, a version with a well known backdoor vulnerability.</td></tr>
+        <tr><td>172.29.29.51</td><td>Linux</td><td>Exposes the exact same 14 services as .50. Nmap's SSH host-key check flagged .50 and .51 as "possible duplicate hosts".</td></tr>
+        <tr><td>172.29.29.172</td><td>Windows host</td><td>Exposes RDP (port 3389) directly to the network, along with WSDAPI (5357).</td></tr>
+        <tr><td>172.29.29.221</td><td>Windows host</td><td>A second host with RDP exposed. Two independent RDP targets increase the odds of finding weak or reused credentials across the environment.</td></tr>
+        <tr><td>172.29.29.1</td><td>DNS server</td><td>Almost certainly the network gateway/DNS server. It has a lower attack surface, but infrastructure devices like this are high-value strategic targets, since compromising DNS can allow an attacker to redirect or intercept traffic for the entire subnet.</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="console-frame">
-    <div class="console-screen">
-      <div class="console-top">
-        <span>Portfolio // 2026</span>
-        <div class="dots"><i></i><i></i><i></i></div>
-      </div>
-      <div class="console-body">
-        <div class="mini-modules">
-          <button type="button" class="mod-btn active" onclick="selectLab('soc', this)">
-            <small>01 · SOC &amp; Logs</small>
-            <strong>Threat &amp; Log Analysis</strong>
-          </button>
-          <button type="button" class="mod-btn" onclick="selectLab('linux', this)">
-            <small>02 · Linux &amp; Cloud</small>
-            <strong>AWS EC2 &amp; Samba Lab</strong>
-          </button>
-          <button type="button" class="mod-btn" onclick="selectLab('cctv', this)">
-            <small>03 · Infrastructure</small>
-            <strong>CCTV &amp; Network Setup</strong>
-          </button>
-        </div>
+  <h2>3. Scan Evidence</h2>
 
-        <div class="portrait-box">
-          <img src="pichhh.jpg" alt="Portrait of MARCO WILSON">
-          <div class="portrait-caption">
-            <span>MARCO WILSON</span>
-            <span style="color:var(--gold);">● ACTIVE</span>
-          </div>
-        </div>
-      </div>
+  <h3>3.1 Identifying the TechLab Subnet</h3>
+  <p>The TechLab environment uses a /20 subnet mask. I first checked my own Kali VM's address using <code>ip a</code>, which returned <code>172.29.29.112</code>. A /20 mask groups the third octet into blocks of 16, so an address ending in .29 falls into the 16–31 block. This gives the subnet <code>172.29.16.0/20</code>, covering 172.29.16.0 through 172.29.31.255 (4,096 addresses).</p>
+  <figure class="figure">
+    <img src="screenshots/figure2.png" alt="Kali VM IP address">
+    <figcaption>Figure 2: Identifying my own address, 172.29.29.112.</figcaption>
+  </figure>
 
-      <div id="lab-preview" style="margin-top:12px; padding:10px 12px; border-radius:8px; background:rgba(30,26,18,0.7); border:1px solid var(--line); font-size:0.84rem; color:var(--muted);">
-        <strong style="color:var(--gold);">SOC &amp; Logs:</strong> Practicing alert triage, log inspection, and endpoint/network visibility across Linux and Windows lab environments.
-      </div>
+  <h3>3.2 Full-Subnet Discovery Scan</h3>
+  <p>I scanned the full calculated range with the command below. My first attempt used standard ICMP ping, which stalled with an estimated 40+ minutes remaining and detected zero hosts, indicating the network was filtering ICMP echo requests. I adapted by re-running the discovery scan with TCP SYN probes against common service ports. This completed successfully and identified <strong>95 live hosts</strong> out of the 4,096 addresses in the /20 range.</p>
+  <pre><code>nmap -sn 172.29.16.0/20 -oN techlab_discovery.txt</code></pre>
+  <figure class="figure">
+    <img src="screenshots/figure3.png" alt="Full /20 discovery scan complete">
+    <figcaption>Figure 3: Full /20 discovery scan complete: 95 of 4,096 hosts.</figcaption>
+  </figure>
 
-      <div class="console-footer">
-        <span>Dar es Salaam</span>
-        <span>SysAdmin · SOC · ICT</span>
-      </div>
-    </div>
-  </div>
-</header>
+  <h3>3.3 Targets 1 and 2: 172.29.29.50 and 172.29.29.51</h3>
+  <p>A quick port scan revealed that 172.29.29.50 exposes 14 open TCP ports, including FTP, SSH, Telnet, SMTP, DNS, HTTP, SMB (139/445), MySQL, and NFS. This service footprint is typical of an intentionally vulnerable "Metasploitable" training image.</p>
+  <figure class="figure">
+    <img src="screenshots/figure4.png" alt="Detailed port scan of 172.29.29.50">
+    <figcaption>Figure 4: Detailed port scan of 172.29.29.50.</figcaption>
+  </figure>
+  <p>A deeper service-version scan (<code>-sV -sC</code>) confirmed that this host identifies itself as <strong>IT312-METASPLOITABLE-02</strong> and runs <strong>UnrealIRCd 3.2.8.1</strong> and <strong>Apache Tomcat 5.5</strong>. Both versions have publicly known vulnerabilities, which is what makes this host an attractive target.</p>
+  <pre><code>nmap -sV -sC 172.29.29.50</code></pre>
+  <figure class="figure">
+    <img src="screenshots/figure5.png" alt="Service-version scan">
+    <figcaption>Figure 5: Service-version scan identifying the host as IT312-METASPLOITABLE-02, running a vulnerable UnrealIRCd build and Apache Tomcat.</figcaption>
+  </figure>
+  <p>172.29.29.51 exposes the identical set of 14 services. Nmap's SSH host-key detection also flagged .50 and .51 as sharing the same SSH keys, which confirms they are cloned copies of the same vulnerable build.</p>
+  <figure class="figure">
+    <img src="screenshots/figure6.png" alt="172.29.29.51 exposing the same service set">
+    <figcaption>Figure 6: 172.29.29.51 exposing the same service set as .50.</figcaption>
+  </figure>
 
-<section id="work">
-  <div class="wrap">
-    <div class="eyebrow">Selected Work</div>
-    <h2>Two projects, one direction.</h2>
-    <p>Hands-on projects in penetration testing and Linux systems. Open each card for details.</p>
+  <h3>3.4 Targets 3 and 4: 172.29.29.172 and 172.29.29.221 (Windows RDP hosts)</h3>
+  <p>The subnet-wide quick scan also identified two Windows hosts with Remote Desktop Protocol (port 3389) exposed directly to the network. 172.29.29.172 additionally exposes WSDAPI on port 5357.</p>
+  <figure class="figure">
+    <img src="screenshots/figure7.png" alt="172.29.29.172 and 172.29.29.221">
+    <figcaption>Figure 7: 172.29.29.172 and 172.29.29.221.</figcaption>
+  </figure>
 
-    <div class="grid">
-      <article class="card">
-        <div class="card-top">
-          <span class="num">01</span>
-          <span class="pill">Penetration Test</span>
-        </div>
-        <h3>TechLab Target Reconnaissance</h3>
-        <p>Network reconnaissance of the /20 TechLab subnet using Nmap: 95 live hosts identified and 5 priority targets selected by attack surface.</p>
-        <div class="tags"><span>Nmap</span><span>Kali Linux</span><span>Recon</span><span>Cyber Kill Chain</span></div>
-        <a class="card-btn" href="projects/pentest-recon/index.html">
-          <span>Read the full report</span>
-          <span>→</span>
-        </a>
-      </article>
+  <h3>3.5 Target 5: 172.29.29.1 (DNS Server)</h3>
+  <p>172.29.29.1 responded on port 53 (domain) running Unbound, and is almost certainly the network's DNS resolver and likely gateway. The final detailed scan of all five chosen targets completed successfully, and Nmap's post-scan analysis reconfirmed the duplicate SSH host keys shared between .50 and .51.</p>
+  <figure class="figure">
+    <img src="screenshots/figure8.png" alt="172.29.29.1 DNS server">
+    <figcaption>Figure 8: 172.29.29.1.</figcaption>
+  </figure>
 
-      <article class="card">
-        <div class="card-top">
-          <span class="num">02</span>
-          <span class="pill">Verified Lab</span>
-        </div>
-        <h3>Linux Server Deployment for PromisedLand.com</h3>
-        <p>Linux server on AWS EC2 with dedicated storage, Samba sharing, UFW firewall rules, Mutt, and cron automation.</p>
-        <div class="tags"><span>AWS EC2</span><span>Ubuntu</span><span>Samba</span><span>UFW</span><span>cron</span></div>
-        <button type="button" class="card-btn" onclick="toggleDrawer('d-work-1', this)">
-          <span>Open deployment details</span>
-          <span>+</span>
-        </button>
-        <div id="d-work-1" class="drawer">
-          <strong>Verified Components:</strong>
-          <ul>
-            <li>Mounted storage volumes and configured Samba file shares.</li>
-            <li>Enforced host firewall rules with UFW and scheduled cron jobs.</li>
-            <li>Verified service status and command outputs during testing.</li>
-          </ul>
-          <a class="action-link" href="https://drive.google.com/file/d/1c7CL9VTbe29bHK3GOKeX7BjL-UUEnCB0/view?usp=sharing" target="_blank" rel="noopener">Watch video demo ↗️</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <div class="eyebrow">About</div>
-    <h2>Teaching, building, and learning.</h2>
-    <p>
-      I teach Computer Technology at St. Columba's Parish School in Dar es Salaam and lead ICT initiatives while building hands-on skills in Linux system administration, networking, and security operations.
-    </p>
-    <p>
-      Pursuing a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide) with a strong focus on cybersecurity and infrastructure reliability.
-    </p>
-
-    <div class="stats">
-      <div class="stat"><b>10+</b><span>Years in education</span></div>
-      <div class="stat"><b>3+</b><span>Years in ICT &amp; support</span></div>
-      <div class="stat"><b>2</b><span>Featured projects</span></div>
-      <div class="stat"><b>6</b><span>Verified Linux server checks</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="eyebrow">Experience</div>
-    <h2>Where I've worked.</h2>
-    <div class="timeline">
-      <div class="item">
-        <small>2023 — PRESENT</small>
-        <h3>Computer Technology Teacher &amp; ICT Lead</h3>
-        <p>St. Columba's Parish School, Upanga, Dar es Salaam</p>
-      </div>
-      <div class="item">
-        <small>2019 — 2022</small>
-        <h3>Geography and Civic &amp; Moral Teacher</h3>
-        <p>Shalom Mission School</p>
-      </div>
-      <div class="item">
-        <small>2016 — 2018</small>
-        <h3>Teacher</h3>
-        <p>St. Columba Makongo</p>
-      </div>
-      <div class="item">
-        <small>2011 — 2015</small>
-        <h3>Class Teacher — Geography, History, Kiswahili</h3>
-        <p>East Africa International School</p>
-      </div>
-    </div>
-    <button type="button" class="btn-ghost" onclick="toggleDrawer('d-exp', this)">
-      <span>Expand technical &amp; teaching highlights</span>
-      <span>+</span>
-    </button>
-    <div id="d-exp" class="drawer" style="background:var(--panel); padding:18px; border-radius:12px; border:1px solid var(--line);">
-      <ul>
-        <li>Teaching computer fundamentals, safe digital habits, introductory AI, and hands-on lab concepts.</li>
-        <li>Troubleshooting desktops, laptops, local networks, and Linux/Windows lab environments.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <div class="eyebrow">Education &amp; Certifications</div>
-    <h2>A foundation built through practice.</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Bachelor of Applied Science</h3>
-        <p>IT System Administration (Cybersecurity focus), Ensign College (BYU-Pathway Worldwide). In progress.</p>
-      </article>
-      <article class="card">
-        <h3>Diploma in Teaching</h3>
-        <p>Bunda Teachers Training College (TTC).</p>
-      </article>
-      <article class="card">
-        <h3>Technical Certifications &amp; Labs</h3>
-        <p>CompTIA Linux+ prep, Microsoft SQL Server 2022, Cisco Networking Academy, Python, TryHackMe SOC &amp; Google Cybersecurity.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box">
-      <div class="eyebrow">Contact</div>
-      <h2>Let's build something together.</h2>
-      <p>Open to IT Help Desk, Tier 1 SOC, Linux administration, and technical collaboration opportunities.</p>
-      <p>Email: <a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a></p>
-      <p>Phone: <a href="tel:+255785268770">+255 785 268 770</a></p>
-      <div class="hero-actions" style="justify-content:center;">
-        <a class="btn-gold" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank" rel="noopener">LinkedIn ↗️</a>
-        <a class="btn-ghost" href="https://github.com/dudasafarisadventures-bot" target="_blank" rel="noopener">GitHub ↗️</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <h2>4. Conclusion</h2>
+  <p>This reconnaissance exercise mapped the TechLab /20 subnet, identifying 95 live hosts out of a possible 4,096 addresses. Five machines were selected as priority targets for a follow-on penetration test: two intentionally vulnerable Linux hosts (172.29.29.50 and .51) running outdated, exploitable services; two Windows hosts with RDP exposed to the network (172.29.29.172 and .221); and the network's DNS server (172.29.29.1) as a strategic infrastructure target.</p>
+  <div class="callout">This mirrors real-world reconnaissance, where an attacker prioritizes hosts by the size of their attack surface, the age and known vulnerabilities of their services, and their strategic value to the rest of the network. That is the reasoning applied above.</div>
+</main>
 
 <footer>
-  <div class="wrap">© 2026 MARCO WILSON · Dar es Salaam, Tanzania</div>
+  <div class="wrap">
+    Prepared by Wilson Marco Kundya · Ensign College / BYU-Pathway Worldwide · IT 312 Cybersecurity Foundations · June 2026<br>
+    <a href="https://docs.google.com/document/d/1pKSBk3iGR2PaoJrkJBSnaeeRK1ws5FLd/edit?usp=sharing&ouid=109576018058509547089&rtpof=true&sd=true" target="_blank" rel="noopener">View original Google Doc</a>
+  </div>
 </footer>
-
-<script>
-  const labNotes = {
-    soc: '<strong style="color:var(--gold);">SOC &amp; Logs:</strong> Practicing alert triage, log inspection, and endpoint/network visibility across Linux and Windows lab environments.',
-    linux: '<strong style="color:var(--gold);">AWS EC2 &amp; Samba Lab:</strong> Configured Ubuntu server storage, Samba shares, UFW firewall rules, and automated cron tasks.',
-    cctv: '<strong style="color:var(--gold);">CCTV &amp; Network Setup:</strong> Hands-on camera installation, cabling, and local network configuration for homes and institutions.'
-  };
-
-  function selectLab(key, btn) {
-    document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('lab-preview').innerHTML = labNotes[key];
-  }
-
-  function toggleDrawer(id, btn) {
-    const drawer = document.getElementById(id);
-    const isOpen = drawer.classList.toggle('open');
-    const symbolSpan = btn.querySelector('span:last-child');
-    if (symbolSpan) {
-      symbolSpan.textContent = isOpen ? '−' : '+';
-    }
-  }
-</script>
 
 </body>
 </html>
