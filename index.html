@@ -684,7 +684,7 @@
           <span class="pill">Completed</span>
         </div>
         <h3>Python</h3>
-        <p>Coursera. [Weka tarehe ya kukamilika hapa]</p>
+        <p>Coursera, March 2023.</p>
       </article>
 
       <article class="card">
@@ -693,7 +693,7 @@
           <span class="pill">Completed</span>
         </div>
         <h3>IT Certificate</h3>
-        <p>DIT. [Weka jina kamili la cheti na tarehe hapa]</p>
+        <p>DIT, 2022.</p>
       </article>
 
       <article class="card">
@@ -723,3 +723,55 @@
         </div>
         <h3>AI for GRC Analysts</h3>
         <p>LinkedIn Learning by Cybrary, 10 October 2026. Covers governance, risk, compliance, and AI risk.</p>
+        <img src="AI_CYBE.png" alt="LinkedIn Learning AI for GRC Analysts certificate" style="width:100%; border-radius:10px; margin-top:12px; border:1px solid var(--line-strong);">
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's build something together.</h2>
+      <p>Open to IT Help Desk, Tier 1 SOC, Linux administration, and technical collaboration opportunities.</p>
+      <p>Email: <a href="mailto:wilsonmichael0014@gmail.com">wilsonmichael0014@gmail.com</a></p>
+      <p>Phone: <a href="tel:+255785268770">+255 785 268 770</a></p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a class="btn-lime" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank">LinkedIn ↗️</a>
+        <a class="btn-ghost" href="https://github.com/dudasafarisadventures-bot" target="_blank">GitHub ↗️</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 MARCO WILSON · Dar es Salaam, Tanzania</div>
+</footer>
+
+<script>
+  const labNotes = {
+    soc: '<strong style="color:var(--lime);">SOC &amp; Logs:</strong> Practicing alert triage, log inspection, and endpoint/network visibility across Linux and Windows lab environments.',
+    linux: '<strong style="color:var(--lime);">AWS EC2 &amp; Samba Lab:</strong> Configured Ubuntu server storage, Samba shares, UFW firewall rules, and automated cron tasks.',
+    cctv: '<strong style="color:var(--lime);">CCTV &amp; Network Setup:</strong> Hands-on camera installation, cabling, and local network configuration for homes and institutions.'
+  };
+
+  function selectLab(key, btn) {
+    document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('lab-preview').innerHTML = labNotes[key];
+  }
+
+  function toggleDrawer(id, btn) {
+    const drawer = document.getElementById(id);
+    const isOpen = drawer.classList.toggle('open');
+    const symbolSpan = btn.querySelector('span:last-child');
+    if (symbolSpan) {
+      symbolSpan.textContent = isOpen ? '−' : '+';
+    }
+  }
+</script>
+
+</body>
+</html>
