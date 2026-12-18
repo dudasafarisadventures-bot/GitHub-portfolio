@@ -380,6 +380,7 @@
     </div>
     <ul>
       <li><a href="#work">Projects</a></li>
+      <li><a href="#lab-ssh-git">Lab</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
@@ -520,6 +521,61 @@
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="lab-ssh-git">
+  <div class="wrap">
+    <div class="eyebrow">Lab Project · December 18, 2026</div>
+    <h2>SSH Port Forwarding &amp; Git Baseline Triage Lab</h2>
+    <p>
+      Executive Lab Report by Wilson Marco Kundya, Eng Tech Consultant. This lab moved VM operations from
+      direct console input to an authenticated SSH workflow, generated a baseline SOC network triage log,
+      and committed it to a GitHub portfolio repository (3113tech-lab), running from a Windows host to a
+      Kali Linux VirtualBox VM.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <span class="num">01</span>
+          <span class="pill">Completed</span>
+        </div>
+        <h3>Remote Lab Access</h3>
+        <p>VirtualBox NAT port forwarding (host 2222 to guest 22) and approved Windows Firewall access for the VM. Verified host-to-guest SSH connectivity from Windows PowerShell and validated the ED25519 host fingerprint.</p>
+        <img src="powershel.png" alt="Windows PowerShell session showing SSH and Git commands on the Kali VM" style="width:100%; border-radius:10px; margin-top:12px; border:1px solid var(--line-strong);">
+        <div class="tags"><span>SSH</span><span>VirtualBox</span><span>Port Forwarding</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="num">02</span>
+          <span class="pill">Completed</span>
+        </div>
+        <h3>SOC Network Triage Log</h3>
+        <p>Generated soc-triage/soc_triage_2026-12-18.txt, capturing interface state and listening sockets. Recorded local commit fc924ac ("Add SOC network triage log (2026-12-18)") under the configured Git identity.</p>
+        <div class="tags"><span>Linux</span><span>Network Triage</span><span>Logging</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="num">03</span>
+          <span class="pill">In Progress</span>
+        </div>
+        <h3>Version Control &amp; Publishing</h3>
+        <p>Git identity configured and commit fc924ac created. Publishing to GitHub is pending: the HTTPS push was rejected because password authentication is not accepted. A Personal Access Token or Ed25519 SSH key is required.</p>
+        <div class="tags"><span>Git</span><span>GitHub</span><span>PAT</span><span>SSH Key</span></div>
+      </article>
+    </div>
+
+    <div style="margin-top:24px; padding:18px; border-radius:12px; background:var(--panel); border:1px solid var(--line);">
+      <h3>Challenges &amp; Next Action</h3>
+      <p>Challenges included port-forwarding field alignment, an invalid refspec during a remote push, missing repository-level Git author metadata, and a malformed remote URL that caused a DNS failure before it was corrected.</p>
+      <p><strong style="color:var(--text);">Next action:</strong> publish commit fc924ac by running <code>git push -u origin main</code> with a valid PAT as the password, or by migrating the origin remote to an Ed25519 SSH key. The SSH key option is preferred for repeatable SSH-driven operations.</p>
+      <p style="font-size:0.85rem;"><em>Scope: this is a lab-environment and workflow-readiness report, not a production incident post-mortem or a verified remote-publication receipt.</em></p>
+    </div>
+
+    <a class="btn-ghost" href="https://docs.google.com/document/d/1lDbILn_JwB61nArT2-ah2ZHrUykCaeTp/edit?usp=sharing" target="_blank" style="margin-top:20px;">Read the full lab report ↗️</a>
   </div>
 </section>
 
