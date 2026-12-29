@@ -1,280 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wilson Marco | Cloud, DevOps & SOC Portfolio</title>
-  <style>
-    :root {
-      --bg-dark: #0D1117;
-      --bg-card: #161B22;
-      --border-dark: #2A313C;
-      --gold: #D4AF37;
-      --gold-light: #F5D061;
-      --text-main: #E6EDF3;
-      --text-muted: #8B949E;
-      --green: #3FB950;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 20px;
-    }
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    header {
-      background-color: var(--bg-card);
-      border-top: 4px solid var(--gold);
-      border-bottom: 1px solid var(--border-dark);
-      padding: 32px 28px;
-      border-radius: 6px;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 2rem;
-      color: #FFFFFF;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 16px;
-    }
-    .links a {
-      display: inline-block;
-      color: var(--bg-dark);
-      background-color: var(--gold);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 8px 14px;
-      border-radius: 4px;
-      margin-right: 10px;
-      margin-top: 6px;
-    }
-    .links a.outline {
-      background-color: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-    }
-    .section-heading {
-      color: var(--gold);
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin: 28px 0 14px 0;
-      border-bottom: 1px solid var(--border-dark);
-      padding-bottom: 6px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-dark);
-      border-left: 3px solid var(--gold);
-      padding: 18px;
-      border-radius: 5px;
-    }
-    .card h3 {
-      color: var(--gold-light);
-      font-size: 1rem;
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    .report-wrapper {
-      background-color: var(--bg-card);
-      border: 1px solid var(--gold);
-      border-radius: 6px;
-      padding: 24px;
-      margin-bottom: 28px;
-    }
-    .report-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-dark);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-    .status-pill {
-      background-color: #122B1D;
-      color: var(--green);
-      border: 1px solid #2EA043;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      border-radius: 4px;
-    }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .metric-box {
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border-dark);
-      padding: 12px 6px;
-      border-radius: 4px;
-    }
-    .metric-box strong {
-      display: block;
-      font-size: 1.5rem;
-      color: var(--gold);
-    }
-    .metric-box span {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .incident {
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border-dark);
-      padding: 14px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-    .incident-title {
-      color: var(--gold-light);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .tag {
-      font-size: 0.72rem;
-      padding: 2px 6px;
-      border-radius: 3px;
-      margin-left: 6px;
-      background-color: #332408;
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-    }
-    .tag.closed {
-      background-color: #21262D;
-      color: var(--text-muted);
-      border-color: #30363D;
-    }
-    ul { padding-left: 18px; color: #C9D1D9; font-size: 0.9rem; }
-    li { margin-bottom: 4px; }
-    code {
-      background-color: #1F242C;
-      color: var(--gold-light);
-      padding: 2px 5px;
-      border-radius: 3px;
-      font-size: 0.85rem;
-    }
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      padding: 16px 0;
-      border-top: 1px solid var(--border-dark);
-    }
-    @media (max-width: 600px) {
-      .metrics { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilson Marco | IT Systems & Technology</title>
+<meta name="description" content="Wilson Marco - IT System Administration student, Linux, networking, CCTV and technology teacher from Dar es Salaam, Tanzania.">
+<style>
+  :root {
+    --bg: #0b1f3a;
+    --bg-deep: #071529;
+    --card: #132b4d;
+    --line: rgba(200, 220, 245, 0.16);
+    --ink: #eef4ff;
+    --muted: #b4c4dc;
+    --accent: #8fb8ff;
+    --green: #7fc4ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .mono { font-family: "Courier New", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+  .serif-italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--accent); font-weight: 400; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(7, 21, 41, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 13px; }
+  nav a:hover { color: var(--ink); }
+
+  .hero { padding: 96px 0 72px; }
+  .hero-wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+  .hero-text { flex: 1; min-width: 280px; }
+  .hero-photo { flex-shrink: 0; width: 320px; max-width: 100%; }
+  .hero-photo img {
+    width: 100%; display: block;
+    border: 1px solid var(--line);
+    filter: grayscale(20%);
+  }
+  .hero .label { color: var(--green); margin-bottom: 18px; display: block; }
+  .hero h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1; font-weight: 500; }
+  .hero h1 .serif-italic { display: block; font-size: clamp(48px, 9vw, 96px); }
+  .hero p.lead { margin-top: 28px; max-width: 620px; color: var(--muted); font-size: 18px; }
+  .btns { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 22px; text-decoration: none;
+    border: 1px solid var(--line); color: var(--ink); font-size: 14px;
+  }
+  .btn.primary { background: var(--green); color: #071529; border-color: var(--green); font-weight: 700; }
+
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 40px; }
+  .sec-head .mono { color: var(--green); display: block; margin-bottom: 12px; }
+  .sec-head h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 500; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project {
+    background: var(--card); border: 1px solid var(--line);
+    padding: 28px; display: flex; flex-direction: column;
+  }
+  .project .num { color: var(--accent); font-size: 12px; }
+  .project h3 { font-size: 22px; font-weight: 500; margin: 10px 0 8px; }
+  .project p { color: var(--muted); font-size: 15px; flex: 1; }
+  .project .tags { margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .project .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12px; color: var(--muted); }
+  .project a.link {
+    display: inline-block; margin-top: 8px; color: var(--green);
+    text-decoration: none; font-size: 14px; font-weight: 700;
+  }
+  .project a.link:hover { text-decoration: underline; }
+
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
+  .facts { background: var(--bg-deep); border: 1px solid var(--line); padding: 28px; }
+  .facts li { list-style: none; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .facts li:last-child { border-bottom: none; }
+  .facts li strong { color: var(--ink); display: block; font-size: 13px; font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skill-box { background: var(--bg-deep); border: 1px solid var(--line); padding: 24px; }
+  .skill-box h4 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
+  .skill-box ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .skill-box li { margin-bottom: 4px; }
+
+  .timeline { display: grid; gap: 16px; }
+  .item { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .item .mono { color: var(--green); padding-top: 4px; }
+  .item h4 { font-weight: 600; font-size: 17px; }
+  .item p { color: var(--muted); font-size: 15px; }
+
+  .contact p { color: var(--muted); max-width: 620px; margin-bottom: 28px; font-size: 17px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 720px) {
+    nav a { margin-left: 14px; font-size: 12px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .item { grid-template-columns: 1fr; gap: 6px; }
+    .hero-photo { width: 100%; max-width: 320px; margin: 0 auto; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">3113Tech Solutions &bull; Technical Portfolio</div>
-      <h1>Wilson Marco</h1>
-      <p class="subtitle">Cloud Infrastructure, DevOps &amp; Security Operations (SOC) Analyst</p>
-      <div class="links">
-        <a href="https://linkedin.com" target="_blank">LinkedIn Profile</a>
-        <a href="https://github.com" target="_blank" class="outline">GitHub Repository</a>
-        <a href="mailto:wilsonmichael@gmail.com" class="outline">Email Me</a>
-      </div>
-    </header>
 
-    <h2 class="section-heading">Core Technical Portfolio</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Linux Administration &amp; Hardening</h3>
-        <p>System profiling, storage diagnostics (<code>ip</code>, <code>ss</code>, <code>df</code>), least-privilege permissions, SSH hardening, and log forensics.</p>
-      </div>
-      <div class="card">
-        <h3>AWS Cloud Infrastructure</h3>
-        <p>IAM least-privilege policies, MFA enforcement, S3 bucket security, VPC Security Groups, and cost-controlled EC2 provisioning.</p>
-      </div>
-      <div class="card">
-        <h3>SOC &amp; Incident Response</h3>
-        <p>Alert triage, brute-force mitigation, web integrity auditing, SIEM log analysis, and structured shift handover documentation.</p>
-      </div>
-      <div class="card">
-        <h3>Bash &amp; Python Automation</h3>
-        <p>Automated Linux health-check scripts, port monitoring, and Python log parsers for rapid operational visibility.</p>
-      </div>
-    </div>
-
-    <h2 class="section-heading">Featured Deliverable: SOC Shift Handover Report</h2>
-    <div class="report-wrapper">
-      <div class="report-top">
-        <div>
-          <strong style="color:#FFFFFF; font-size:1.1rem;">Shift Handover Log &mdash; Dec 27, 2026</strong><br>
-          <span style="color:var(--text-muted); font-size:0.85rem;">Day Shift (08:00 AM &ndash; 04:00 PM EAT) &bull; Outgoing Analyst: Wilson Marco</span>
-        </div>
-        <span class="status-pill">SYSTEM STATUS: NORMAL (GREEN)</span>
-      </div>
-
-      <div class="metrics">
-        <div class="metric-box"><strong>18</strong><span>Alerts Triaged</span></div>
-        <div class="metric-box"><strong>15</strong><span>False Positives</span></div>
-        <div class="metric-box"><strong>02</strong><span>Closed Incidents</span></div>
-        <div class="metric-box"><strong style="color:var(--gold-light);">01</strong><span>Open / Escalated</span></div>
-      </div>
-
-      <div class="incident">
-        <div class="incident-title">#INC-2026-884 &mdash; SSH Brute-Force Attempt <span class="tag">ONGOING MONITORING</span></div>
-        <ul>
-          <li><strong>Target &amp; Source:</strong> Production Web Server (<code>192.168.10.45</code>) targeted by External IP <code>185.220.101.34</code>.</li>
-          <li><strong>Mitigation:</strong> Blocked malicious IP via UFW &amp; AWS Security Group; verified <code>/var/log/auth.log</code> (zero unauthorized logins).</li>
-          <li><strong>Next Step:</strong> Monitor authentication logs over the next 4 hours for distributed login attempts.</li>
-        </ul>
-      </div>
-
-      <div class="incident">
-        <div class="incident-title">#INC-2026-881 &mdash; High CPU Usage Alert <span class="tag closed">CLOSED</span></div>
-        <ul>
-          <li><strong>Investigation:</strong> Audited Database Server via <code>top</code> and <code>ps auxf</code>; confirmed caused by scheduled 12:00 PM automated backup.</li>
-        </ul>
-      </div>
-
-      <div class="incident">
-        <div class="incident-title">#INC-2026-882 &mdash; Suspicious HTTP Request (SQLi Probe) <span class="tag closed">CLOSED</span></div>
-        <ul>
-          <li><strong>Investigation:</strong> Automated SQL injection probe blocked by WAF; web server access logs audited with zero signs of compromise.</li>
-        </ul>
-      </div>
-    </div>
-
-    <footer>
-      &copy; 2026 Wilson Marco &bull; 3113Tech Solutions &bull; Hosted on GitHub Pages
-    </footer>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">WM</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <div class="hero-wrap">
+      <div class="hero-text">
+        <span class="mono label">IT Systems · Linux · Networking</span>
+        <h1>Wilson Marco
+          <span class="serif-italic">Learning by building.</span>
+        </h1>
+        <p class="lead">IT System Administration student and technology educator from Dar es Salaam, Tanzania. I work with Linux, networks, and CCTV systems, and I document what I build so others can follow it.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">View my projects →</a>
+          <a class="btn" href="https://www.linkedin.com/in/wilson-marco-43a" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="profile.jpg" alt="Wilson Marco">
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">01 / Selected work</span>
+        <h2>Projects and <span class="serif-italic">documentation.</span></h2>
+      </div>
+      <div class="projects">
+
+        <article class="project">
+          <span class="mono num">01</span>
+          <h3>Vulnerability Assessment</h3>
+          <p>Vulnerability assessment work and its findings, documented in a written report.</p>
+          <div class="tags"><span>Vulnerability</span><span>Security</span></div>
+          <a class="link" href="https://drive.google.com/file/d/1zu5PTVMI0VG390hQ7Px1L58UJskZRfTg/view?usp=sharing" target="_blank" rel="noopener">Open report →</a>
+        </article>
+
+        <article class="project">
+          <span class="mono num">02</span>
+          <h3>3113tech Lab</h3>
+          <p>Lab work and notes from my hands-on practice with systems and networking.</p>
+          <div class="tags"><span>Lab</span><span>Networking</span></div>
+          <a class="link" href="https://drive.google.com/file/d/1bC9vH7ojgixMa2uAU3-6Va5q3s31v-sj/view?usp=sharing" target="_blank" rel="noopener">Open lab →</a>
+        </article>
+
+        <article class="project">
+          <span class="mono num">03</span>
+          <h3>Project Document</h3>
+          <p>A project write-up covering my process and results.</p>
+          <div class="tags"><span>Documentation</span></div>
+          <a class="link" href="https://docs.google.com/document/d/1kWmExUcY2pFEy6DvAGomQDqaK3gW8SD7/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+        </article>
+
+        <article class="project">
+          <span class="mono num">04</span>
+          <h3>Data</h3>
+          <p>Data work and analysis notes from my projects.</p>
+          <div class="tags"><span>Data</span></div>
+          <a class="link" href="https://docs.google.com/document/d/1_2KgNmpe7NaBFAXfzgzKsufNQea9ndVz/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+        </article>
+
+        <article class="project">
+          <span class="mono num">05</span>
+          <h3>Vulnerability Notes</h3>
+          <p>Notes on vulnerabilities I studied, how they work, and how to reduce their risk.</p>
+          <div class="tags"><span>Vulnerability</span><span>Notes</span></div>
+          <a class="link" href="https://docs.google.com/document/d/1gUvFKaRyLDNtNh3xWpk8ADyAphlfisAp/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+        </article>
+
+        <article class="project">
+          <span class="mono num">06</span>
+          <h3>Active Directory Domain</h3>
+          <p>Setting up and administering an Active Directory domain: users, groups, and access.</p>
+          <div class="tags"><span>Active Directory</span><span>Windows Server</span></div>
+          <a class="link" href="https://docs.google.com/document/d/1c6S-_r_dfkYdmYfxA-iwidvAaQRv2KeZ/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+        </article>
+
+        <article class="project">
+          <span class="mono num">07</span>
+          <h3>Linux Administration</h3>
+          <p>Linux administration tasks, commands, and configuration work.</p>
+          <div class="tags"><span>Linux</span><span>Bash</span></div>
+          <a class="link" href="https://drive.google.com/file/d/1JZQLK5LQfgrpiul1vuLAVTscyTDLGNQx/view?usp=sharing" target="_blank" rel="noopener">Open document →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="sec-head">
+          <span class="mono">02 / About</span>
+          <h2>Teaching, building, <span class="serif-italic">and learning.</span></h2>
+        </div>
+        <p>I have about 10 years of teaching experience and about 3 years in ICT. Today I teach Computer Technology at St. Columba's Parish School in Upanga, where I also handle the school's ICT work.</p>
+        <p>Alongside teaching, I run WilsonTech, which installs and maintains CCTV systems, and I co-run Duda Safaris Adventures.</p>
+        <p>I am studying for a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide). My focus is on Linux, networking, and keeping systems secure and well documented.</p>
+      </div>
+      <div class="facts">
+        <ul>
+          <li><strong>Location</strong>Dar es Salaam, Tanzania</li>
+          <li><strong>Education</strong>BAS in IT System Administration, Ensign College</li>
+          <li><strong>Teaching</strong>Diploma in Teaching, Bunda TTC</li>
+          <li><strong>Current role</strong>Computer Technology Teacher, St. Columba's Parish School</li>
+          <li><strong>Own business</strong>WilsonTech (CCTV installation and maintenance)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">03 / Skills</span>
+        <h2>Tools I <span class="serif-italic">use.</span></h2>
+      </div>
+      <div class="skills">
+        <div class="skill-box">
+          <h4>Systems & Linux</h4>
+          <ul><li>Linux administration</li><li>Bash scripting</li><li>User and group management</li><li>Git</li></ul>
+        </div>
+        <div class="skill-box">
+          <h4>Networking</h4>
+          <ul><li>Network addressing</li><li>Basic troubleshooting</li><li>Cisco Networking Academy</li></ul>
+        </div>
+        <div class="skill-box">
+          <h4>Security & Directory</h4>
+          <ul><li>Active Directory</li><li>Vulnerability assessment</li><li>OSHA (NOSCH 1 & 2)</li></ul>
+        </div>
+        <div class="skill-box">
+          <h4>Programming & Data</h4>
+          <ul><li>Python</li><li>Microsoft SQL Server</li><li>CCTV installation and maintenance</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">04 / Experience & training</span>
+        <h2>Where I have <span class="serif-italic">worked and studied.</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <span class="mono">2023 – Present</span>
+          <div><h4>Computer Technology Teacher, St. Columba's Parish School</h4><p>Teaching Computer Technology and managing the school's ICT work for the last 3 years.</p></div>
+        </div>
+        <div class="item">
+          <span class="mono">Ongoing</span>
+          <div><h4>Founder, WilsonTech</h4><p>CCTV installation and maintenance.</p></div>
+        </div>
+        <div class="item">
+          <span class="mono">Ongoing</span>
+          <div><h4>BAS, IT System Administration, Ensign College</h4><p>Bachelor of Applied Science (BYU-Pathway Worldwide).</p></div>
+        </div>
+        <div class="item">
+          <span class="mono">2026</span>
+          <div><h4>Training and certificates</h4><p>Cisco Networking Academy (Network Addressing and Basic Troubleshooting; Network Technician Career Path). LinkedIn Learning: CompTIA Linux+ (XK0-006) Cert Prep, Microsoft SQL Server 2022 Essentials, Claude Code 101. Ensign College Technical Support Engineer program. Python (Coursera).</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="sec-head">
+        <span class="mono">05 / Contact</span>
+        <h2>Let's <span class="serif-italic">connect.</span></h2>
+      </div>
+      <p>I am open to conversations about Linux, networking, system administration, and technology teaching.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/wilson-marco-43a" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Wilson Marco</span>
+    <span class="mono">Dar es Salaam, Tanzania</span>
+  </div>
+</footer>
+
 </body>
 </html>
