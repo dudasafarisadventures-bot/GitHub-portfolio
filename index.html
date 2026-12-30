@@ -5,197 +5,338 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilson Marco | IT Systems & Technology</title>
 <meta name="description" content="Wilson Marco - IT System Administration student, Linux, networking, CCTV and technology teacher from Dar es Salaam, Tanzania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b1f3a;
-    --bg-deep: #071529;
-    --card: #132b4d;
-    --line: rgba(200, 220, 245, 0.16);
+    --bg: #0a1628;
+    --bg2: #0f2038;
+    --card: rgba(18, 40, 72, .55);
+    --line: rgba(160, 190, 230, .14);
     --ink: #eef4ff;
-    --muted: #b4c4dc;
-    --accent: #8fb8ff;
-    --green: #7fc4ff;
+    --muted: #9fb3cf;
+    --a: #7fc4ff;
+    --b: #8fb8ff;
+    --c: #c9d8ff;
+    --ease: cubic-bezier(.2, .7, .2, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
     overflow-x: hidden;
-    position: relative;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  .mono { font-family: "Courier New", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
-  .serif-italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--accent); font-weight: 400; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+  .serif { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+  .grad-text {
+    background: linear-gradient(120deg, var(--a), var(--c), var(--b), var(--a));
+    background-size: 220% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 220% center; } }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
 
-  /* ===== Motion: moving background orbs ===== */
-  .bg-orbs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  /* ===== Backgrounds ===== */
+  .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .bg-layer::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    opacity: .5;
+  }
   .orb {
-    position: absolute; border-radius: 50%;
-    filter: blur(70px); opacity: .45;
-    animation: drift 18s ease-in-out infinite alternate;
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45;
+    animation: drift 20s ease-in-out infinite alternate;
   }
-  .orb.one { width: 420px; height: 420px; background: #2d6cdf; top: -120px; left: -100px; }
-  .orb.two { width: 380px; height: 380px; background: #7fc4ff; bottom: -120px; right: -80px; animation-duration: 22s; animation-delay: -6s; }
-  .orb.three { width: 260px; height: 260px; background: #4a90e2; top: 40%; left: 55%; animation-duration: 26s; animation-delay: -10s; opacity: .3; }
+  .orb.one { width: 480px; height: 480px; background: #2d6cdf; top: -140px; left: -120px; }
+  .orb.two { width: 420px; height: 420px; background: #5fb3ff; bottom: -160px; right: -100px; animation-duration: 25s; animation-delay: -8s; }
+  .orb.three { width: 300px; height: 300px; background: #3b82f6; top: 45%; left: 50%; opacity: .3; animation-duration: 30s; animation-delay: -12s; }
   @keyframes drift {
-    0%   { transform: translate(0, 0) scale(1); }
-    50%  { transform: translate(80px, 60px) scale(1.15); }
-    100% { transform: translate(-60px, 90px) scale(.95); }
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(90px,70px) scale(1.12); }
+    100% { transform: translate(-70px,100px) scale(.95); }
   }
 
-  /* ===== Motion: border trace (rocket line around the whole site) ===== */
-  .trace {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    z-index: 9; pointer-events: none;
-  }
-  .trace .track {
-    fill: none; stroke: rgba(127, 196, 255, 0.12); stroke-width: 2;
-    vector-effect: non-scaling-stroke;
-  }
+  /* ===== Border trace (cycle line around the whole site) ===== */
+  .trace { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
+  .trace .track { fill: none; stroke: rgba(127,196,255,.10); stroke-width: 2; vector-effect: non-scaling-stroke; }
   .trace .comet {
-    fill: none; stroke: var(--green); stroke-width: 3;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: 22 78;
-    filter: drop-shadow(0 0 6px var(--green)) drop-shadow(0 0 14px var(--accent));
+    fill: none; stroke: var(--a); stroke-width: 3; stroke-linecap: round;
+    vector-effect: non-scaling-stroke; stroke-dasharray: 22 78;
+    filter: drop-shadow(0 0 6px var(--a)) drop-shadow(0 0 14px var(--b));
     animation: trace 8s linear infinite;
   }
-  .trace .head {
-    fill: #ffffff;
-    filter: drop-shadow(0 0 8px var(--green)) drop-shadow(0 0 16px var(--accent));
-  }
-  @keyframes trace {
-    from { stroke-dashoffset: 0; }
-    to   { stroke-dashoffset: -100; }
+  @keyframes trace { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+
+  /* ===== Progress bar ===== */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 20;
+    background: linear-gradient(90deg, var(--a), var(--c));
+    box-shadow: 0 0 12px var(--a);
   }
 
-  /* ===== Motion: reveal on load ===== */
-  .reveal { animation: rise .9s ease both; }
-  .reveal.d1 { animation-delay: .15s; }
-  .reveal.d2 { animation-delay: .3s; }
-  .reveal.d3 { animation-delay: .45s; }
-  .reveal.d4 { animation-delay: .6s; }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
+  /* ===== Header ===== */
   header {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(7, 21, 41, 0.92);
-    backdrop-filter: blur(8px);
+    background: rgba(10, 22, 40, .72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 700; letter-spacing: .04em; text-decoration: none; }
-  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 13px; transition: color .2s; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo {
+    width: 40px; height: 40px; display: grid; place-items: center;
+    border: 1px solid var(--a); border-radius: 50%;
+    font-weight: 700; font-size: 14px; text-decoration: none; color: var(--a);
+    transition: box-shadow .3s, transform .3s;
+  }
+  .logo:hover { box-shadow: 0 0 18px var(--a); transform: rotate(360deg); }
+  nav a {
+    margin-left: 24px; text-decoration: none; color: var(--muted); font-size: 13px;
+    position: relative; transition: color .3s;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 0;
+    background: var(--a); transition: width .4s var(--ease);
+  }
   nav a:hover { color: var(--ink); }
+  nav a:hover::after { width: 100%; }
 
-  .hero { padding: 96px 0 72px; }
-  .hero-wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
-  .hero-text { flex: 1; min-width: 280px; }
-  .hero-photo { flex-shrink: 0; width: 320px; max-width: 100%; }
-  .hero-photo img {
-    width: 100%; display: block;
-    border: 1px solid var(--line);
-    filter: grayscale(20%);
-    animation: float 5s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-8px); }
-  }
+  /* ===== Reveal animations (each type enters differently) ===== */
+  .r { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .r.l { transform: translateX(-70px); }
+  .r.rt { transform: translateX(70px); }
+  .r.z { transform: scale(.88); }
+  .r.in { opacity: 1; transform: none; }
 
-  .hero .label { color: var(--green); margin-bottom: 18px; display: block; }
-  .hero h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1; font-weight: 500; }
-  .hero h1 .serif-italic { display: block; font-size: clamp(48px, 9vw, 96px); }
-  .hero p.lead { margin-top: 28px; max-width: 620px; color: var(--muted); font-size: 18px; }
-  .btns { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  /* ===== Hero ===== */
+  .hero { padding: 110px 0 90px; position: relative; }
+  .hero-wrap { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 64px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; color: var(--a);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; background: rgba(127,196,255,.06);
+    margin-bottom: 26px;
+  }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--a); box-shadow: 0 0 10px var(--a); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.5); } }
+  .hero h1 { font-size: clamp(48px, 7.5vw, 92px); line-height: 1.02; font-weight: 700; letter-spacing: -.03em; }
+  .hero h1 .serif { display: block; font-size: clamp(54px, 8.5vw, 104px); letter-spacing: -.02em; }
+  .hero .lead { margin-top: 28px; max-width: 560px; color: var(--muted); font-size: 18px; }
+  .btns { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
-    display: inline-block; padding: 14px 22px; text-decoration: none;
-    border: 1px solid var(--line); color: var(--ink); font-size: 14px;
-    transition: transform .2s, background .2s;
+    display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; text-decoration: none;
+    border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); color: var(--ink);
+    transition: transform .3s var(--ease), box-shadow .3s, background .3s;
   }
-  .btn:hover { transform: translateY(-3px); background: rgba(255,255,255,.06); }
-  .btn.primary { background: var(--green); color: #071529; border-color: var(--green); font-weight: 700; }
-  .btn.primary:hover { background: var(--accent); }
-
-  section { padding: 80px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 40px; }
-  .sec-head .mono { color: var(--green); display: block; margin-bottom: 12px; }
-  .sec-head h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 500; }
-
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .project {
-    background: var(--card); border: 1px solid var(--line);
-    padding: 28px; display: flex; flex-direction: column;
-    transition: transform .3s, border-color .3s;
+  .btn:hover { transform: translateY(-3px); background: rgba(255,255,255,.05); }
+  .btn.primary {
+    background: linear-gradient(120deg, var(--a), var(--c)); color: #061225; border-color: transparent;
+    box-shadow: 0 10px 30px -10px var(--a);
   }
-  .project:hover { transform: translateY(-6px); border-color: var(--accent); }
-  .project .num { color: var(--accent); font-size: 12px; }
-  .project h3 { font-size: 22px; font-weight: 500; margin: 10px 0 8px; }
+  .btn.primary:hover { box-shadow: 0 16px 40px -8px var(--a); background: linear-gradient(120deg, var(--c), var(--a)); }
+
+  /* Photo with spinning orbit ring */
+  .photo-box { position: relative; width: 100%; max-width: 380px; margin: 0 auto; }
+  .orbit {
+    position: absolute; inset: -22px; border-radius: 50%;
+    border: 1px dashed rgba(127,196,255,.35);
+    animation: spin 28s linear infinite;
+  }
+  .orbit::before {
+    content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+    border-radius: 50%; background: var(--a); box-shadow: 0 0 16px var(--a), 0 0 30px var(--b);
+  }
+  .orbit.two { inset: -48px; animation-duration: 42s; animation-direction: reverse; border-style: solid; border-color: rgba(143,184,255,.14); }
+  .orbit.two::before { width: 6px; height: 6px; margin-left: -3px; background: var(--c); box-shadow: 0 0 12px var(--c); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .photo-frame {
+    position: relative; border-radius: 28px; overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(127,196,255,.08);
+  }
+  .photo-frame img { width: 100%; display: block; filter: grayscale(15%) contrast(1.05); transition: transform .8s var(--ease), filter .8s; }
+  .photo-box:hover .photo-frame img { transform: scale(1.04); filter: grayscale(0%); }
+  .photo-frame::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,22,40,.55), transparent 45%);
+  }
+  .badge {
+    position: absolute; z-index: 2; left: -18px; bottom: 36px;
+    background: rgba(10,22,40,.85); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px; backdrop-filter: blur(10px); font-size: 13px;
+    animation: float 6s ease-in-out infinite;
+  }
+  .badge b { display: block; color: var(--a); font-size: 15px; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ===== Sections common ===== */
+  section { padding: 110px 0; position: relative; }
+  .head { margin-bottom: 56px; }
+  .head .mono { color: var(--a); display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .head .mono::before { content: ""; width: 36px; height: 1px; background: var(--a); }
+  .head h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; }
+  .head h2 .serif { color: var(--b); font-weight: 500; }
+
+  /* ===== Projects: spotlight cards ===== */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+  .glow {
+    --mx: 50%; --my: 50%;
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px; display: flex; flex-direction: column;
+    transition: transform .4s var(--ease), border-color .4s;
+  }
+  .glow::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgba(127,196,255,.18), transparent 60%);
+    opacity: 0; transition: opacity .4s;
+  }
+  .glow:hover { transform: translateY(-6px); border-color: rgba(127,196,255,.45); }
+  .glow:hover::before { opacity: 1; }
+  .glow > * { position: relative; }
+  .project .idx { color: var(--a); font-size: 12px; display: flex; justify-content: space-between; }
+  .project h3 { font-size: 22px; font-weight: 600; margin: 18px 0 10px; letter-spacing: -.01em; }
   .project p { color: var(--muted); font-size: 15px; flex: 1; }
-  .project .tags { margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .project .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12px; color: var(--muted); }
-  .project a.link {
-    display: inline-block; margin-top: 8px; color: var(--green);
-    text-decoration: none; font-size: 14px; font-weight: 700;
+  .tags { margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12px; color: var(--muted);
+    background: rgba(255,255,255,.02);
   }
-  .project a.link:hover { text-decoration: underline; }
+  .project a.link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+    color: var(--a); text-decoration: none; font-size: 14px; font-weight: 600;
+  }
+  .project a.link span { transition: transform .3s var(--ease); }
+  .project a.link:hover span { transform: translateX(6px); }
 
-  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
-  .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
-  .facts { background: var(--bg-deep); border: 1px solid var(--line); padding: 28px; }
-  .facts li { list-style: none; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  /* ===== About: counters + flip-in facts ===== */
+  .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+  .about-grid p { color: var(--muted); margin-bottom: 18px; font-size: 17px; }
+  .about-grid p strong { color: var(--ink); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px;
+    background: var(--card); text-align: left;
+  }
+  .stat .n { font-size: 40px; font-weight: 700; letter-spacing: -.03em; }
+  .stat .n::after { content: "+"; color: var(--a); }
+  .stat .t { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .facts {
+    background: linear-gradient(160deg, rgba(18,40,72,.9), rgba(10,22,40,.9));
+    border: 1px solid var(--line); border-radius: 24px; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .facts::before {
+    content: ""; position: absolute; width: 240px; height: 240px; right: -100px; top: -100px;
+    background: radial-gradient(circle, rgba(127,196,255,.25), transparent 70%); filter: blur(10px);
+  }
+  .facts li {
+    list-style: none; padding: 16px 0; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 15px; position: relative;
+  }
   .facts li:last-child { border-bottom: none; }
-  .facts li strong { color: var(--ink); display: block; font-size: 13px; font-weight: 600; }
+  .facts li strong { color: var(--ink); display: block; font-size: 12px; font-weight: 500; margin-bottom: 2px; }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-  .skill-box { background: var(--bg-deep); border: 1px solid var(--line); padding: 24px; transition: transform .3s; }
-  .skill-box:hover { transform: translateY(-4px); }
-  .skill-box h4 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
-  .skill-box ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
-  .skill-box li { margin-bottom: 4px; }
+  /* ===== Skills: chips with staggered glow ===== */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .skill {
+    border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    background: linear-gradient(180deg, rgba(18,40,72,.6), rgba(10,22,40,.6));
+    transition: transform .4s var(--ease), border-color .4s;
+  }
+  .skill:hover { transform: translateY(-5px); border-color: rgba(127,196,255,.45); }
+  .skill .ico {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(127,196,255,.1); color: var(--a); font-weight: 700; font-size: 16px; margin-bottom: 18px;
+  }
+  .skill h4 { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+  .skill ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .skill li { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .skill li::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--a); box-shadow: 0 0 8px var(--a); flex-shrink: 0;
+  }
 
-  .timeline { display: grid; gap: 16px; }
-  .item { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .item .mono { color: var(--green); padding-top: 4px; }
-  .item h4 { font-weight: 600; font-size: 17px; }
-  .item p { color: var(--muted); font-size: 15px; }
+  /* ===== Experience: growing timeline ===== */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(var(--a), var(--c), transparent);
+    transform-origin: top; transform: scaleY(0); transition: transform 1.8s var(--ease);
+  }
+  .timeline.in::before { transform: scaleY(1); }
+  .item { position: relative; padding: 0 0 44px; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before {
+    content: ""; position: absolute; left: -36px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--a); box-shadow: 0 0 14px var(--a);
+  }
+  .item .mono { color: var(--a); font-size: 11px; }
+  .item h4 { font-weight: 600; font-size: 19px; margin: 8px 0 6px; letter-spacing: -.01em; }
+  .item p { color: var(--muted); font-size: 15px; max-width: 720px; }
 
-  .contact p { color: var(--muted); max-width: 620px; margin-bottom: 28px; font-size: 17px; }
+  /* ===== Contact: animated gradient border ===== */
+  .cta {
+    position: relative; border-radius: 28px; padding: 3px;
+    background: linear-gradient(120deg, var(--a), var(--c), var(--b), var(--a));
+    background-size: 300% 300%; animation: shine-bg 8s ease infinite;
+  }
+  @keyframes shine-bg { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .cta-inner {
+    background: var(--bg2); border-radius: 25px; padding: 60px 48px; text-align: left;
+  }
+  .cta h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; margin-bottom: 18px; }
+  .cta h2 .serif { color: var(--a); font-weight: 500; }
+  .cta p { color: var(--muted); max-width: 600px; font-size: 17px; margin-bottom: 30px; }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; position: relative; z-index: 1; }
+  /* ===== Footer ===== */
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 13px; position: relative; z-index: 2; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .hero-wrap, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .photo-box { max-width: 300px; }
+    .badge { left: 10px; }
+  }
   @media (max-width: 720px) {
     nav a { margin-left: 14px; font-size: 12px; }
-    .about-grid { grid-template-columns: 1fr; }
-    .item { grid-template-columns: 1fr; gap: 6px; }
-    .hero-photo { width: 100%; max-width: 320px; margin: 0 auto; }
+    nav a:not(:last-child) { display: none; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; }
+    .stat .n { font-size: 30px; }
+    .cta-inner { padding: 40px 26px; }
+    section { padding: 80px 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .r { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="bg-orbs" aria-hidden="true">
+<div id="progress"></div>
+
+<div class="bg-layer" aria-hidden="true">
   <div class="orb one"></div>
   <div class="orb two"></div>
   <div class="orb three"></div>
 </div>
 
-<!-- Line that travels around the edges of the whole site, like a clock hand -->
 <svg class="trace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
   <rect class="track" x="0.5" y="0.5" width="99" height="99" pathLength="100" />
-  <rect class="comet" id="comet" x="0.5" y="0.5" width="99" height="99" pathLength="100" />
+  <rect class="comet" x="0.5" y="0.5" width="99" height="99" pathLength="100" />
 </svg>
 
 <header>
@@ -213,105 +354,121 @@
 
 <main id="top">
 
+  <!-- HERO -->
   <div class="wrap hero">
     <div class="hero-wrap">
-      <div class="hero-text">
-        <span class="mono label reveal d1">IT Systems · Linux · Networking</span>
-        <h1 class="reveal d2">Wilson Marco
-          <span class="serif-italic">Learning by building.</span>
+      <div>
+        <span class="eyebrow mono r"><i></i>IT Systems · Linux · Networking</span>
+        <h1 class="r" style="--d:.1s">Wilson Marco
+          <span class="serif grad-text">Learning by building.</span>
         </h1>
-        <p class="lead reveal d3">IT System Administration student and technology educator from Dar es Salaam, Tanzania. I work with Linux, networks, and CCTV systems, and I document what I build so others can follow it.</p>
-        <div class="btns reveal d4">
-          <a class="btn primary" href="#projects">View my projects →</a>
-          <a class="btn" href="https://www.linkedin.com/in/wilson-marco-43a" target="_blank" rel="noopener">LinkedIn →</a>
+        <p class="lead r" style="--d:.25s">IT System Administration student and technology educator from Dar es Salaam, Tanzania. I work with Linux, networks, and CCTV systems, and I document what I build so others can follow it.</p>
+        <div class="btns r" style="--d:.4s">
+          <a class="btn primary" href="#projects">View my projects <span>→</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
         </div>
       </div>
-      <div class="hero-photo reveal d2">
-        <img src="pichhh.jpg" alt="Wilson Marco">
+      <div class="photo-box r z" style="--d:.2s">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="photo-frame">
+          <img src="pichhh.jpg" alt="Wilson Marco">
+        </div>
+        <div class="badge">
+          <b>Dar es Salaam</b>
+          Tanzania · IT & Teaching
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="mono">01 / Selected work</span>
-        <h2>Projects and <span class="serif-italic">documentation.</span></h2>
+      <div class="head r">
+        <span class="mono">01 — Selected work</span>
+        <h2>Projects & <span class="serif">documentation.</span></h2>
       </div>
       <div class="projects">
 
-        <article class="project">
-          <span class="mono num">01</span>
+        <article class="glow project r" style="--d:0s">
+          <div class="idx mono"><span>01</span><span>Report</span></div>
           <h3>Vulnerability Assessment</h3>
           <p>Vulnerability assessment work and its findings, documented in a written report.</p>
           <div class="tags"><span>Vulnerability</span><span>Security</span></div>
-          <a class="link" href="https://drive.google.com/file/d/1zu5PTVMI0VG390hQ7Px1L58UJskZRfTg/view?usp=sharing" target="_blank" rel="noopener">Open report →</a>
+          <a class="link" href="https://drive.google.com/file/d/1zu5PTVMI0VG390hQ7Px1L58UJskZRfTg/view?usp=sharing" target="_blank" rel="noopener">Open report <span>→</span></a>
         </article>
 
-        <article class="project">
-          <span class="mono num">02</span>
+        <article class="glow project r" style="--d:.08s">
+          <div class="idx mono"><span>02</span><span>Lab</span></div>
           <h3>3113tech Lab</h3>
           <p>Lab work and notes from my hands-on practice with systems and networking.</p>
           <div class="tags"><span>Lab</span><span>Networking</span></div>
-          <a class="link" href="https://drive.google.com/file/d/1bC9vH7ojgixMa2uAU3-6Va5q3s31v-sj/view?usp=sharing" target="_blank" rel="noopener">Open lab →</a>
+          <a class="link" href="https://drive.google.com/file/d/1bC9vH7ojgixMa2uAU3-6Va5q3s31v-sj/view?usp=sharing" target="_blank" rel="noopener">Open lab <span>→</span></a>
         </article>
 
-        <article class="project">
-          <span class="mono num">03</span>
+        <article class="glow project r" style="--d:.16s">
+          <div class="idx mono"><span>03</span><span>Document</span></div>
           <h3>Project Document</h3>
           <p>A project write-up covering my process and results.</p>
           <div class="tags"><span>Documentation</span></div>
-          <a class="link" href="https://docs.google.com/document/d/1kWmExUcY2pFEy6DvAGomQDqaK3gW8SD7/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+          <a class="link" href="https://docs.google.com/document/d/1kWmExUcY2pFEy6DvAGomQDqaK3gW8SD7/edit?usp=sharing" target="_blank" rel="noopener">Read document <span>→</span></a>
         </article>
 
-        <article class="project">
-          <span class="mono num">04</span>
+        <article class="glow project r" style="--d:.24s">
+          <div class="idx mono"><span>04</span><span>Data</span></div>
           <h3>Data</h3>
           <p>Data work and analysis notes from my projects.</p>
           <div class="tags"><span>Data</span></div>
-          <a class="link" href="https://docs.google.com/document/d/1_2KgNmpe7NaBFAXfzgzKsufNQea9ndVz/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+          <a class="link" href="https://docs.google.com/document/d/1_2KgNmpe7NaBFAXfzgzKsufNQea9ndVz/edit?usp=sharing" target="_blank" rel="noopener">Read document <span>→</span></a>
         </article>
 
-        <article class="project">
-          <span class="mono num">05</span>
+        <article class="glow project r" style="--d:.32s">
+          <div class="idx mono"><span>05</span><span>Notes</span></div>
           <h3>Vulnerability Notes</h3>
           <p>Notes on vulnerabilities I studied, how they work, and how to reduce their risk.</p>
           <div class="tags"><span>Vulnerability</span><span>Notes</span></div>
-          <a class="link" href="https://docs.google.com/document/d/1gUvFKaRyLDNtNh3xWpk8ADyAphlfisAp/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+          <a class="link" href="https://docs.google.com/document/d/1gUvFKaRyLDNtNh3xWpk8ADyAphlfisAp/edit?usp=sharing" target="_blank" rel="noopener">Read document <span>→</span></a>
         </article>
 
-        <article class="project">
-          <span class="mono num">06</span>
+        <article class="glow project r" style="--d:.4s">
+          <div class="idx mono"><span>06</span><span>Directory</span></div>
           <h3>Active Directory Domain</h3>
           <p>Setting up and administering an Active Directory domain: users, groups, and access.</p>
           <div class="tags"><span>Active Directory</span><span>Windows Server</span></div>
-          <a class="link" href="https://docs.google.com/document/d/1c6S-_r_dfkYdmYfxA-iwidvAaQRv2KeZ/edit?usp=sharing" target="_blank" rel="noopener">Read document →</a>
+          <a class="link" href="https://docs.google.com/document/d/1c6S-_r_dfkYdmYfxA-iwidvAaQRv2KeZ/edit?usp=sharing" target="_blank" rel="noopener">Read document <span>→</span></a>
         </article>
 
-        <article class="project">
-          <span class="mono num">07</span>
+        <article class="glow project r" style="--d:.48s">
+          <div class="idx mono"><span>07</span><span>Linux</span></div>
           <h3>Linux Administration</h3>
           <p>Linux administration tasks, commands, and configuration work.</p>
           <div class="tags"><span>Linux</span><span>Bash</span></div>
-          <a class="link" href="https://drive.google.com/file/d/1JZQLK5LQfgrpiul1vuLAVTscyTDLGNQx/view?usp=sharing" target="_blank" rel="noopener">Open document →</a>
+          <a class="link" href="https://drive.google.com/file/d/1JZQLK5LQfgrpiul1vuLAVTscyTDLGNQx/view?usp=sharing" target="_blank" rel="noopener">Open document <span>→</span></a>
         </article>
 
       </div>
     </div>
   </section>
 
+  <!-- ABOUT -->
   <section id="about">
     <div class="wrap about-grid">
       <div>
-        <div class="sec-head">
-          <span class="mono">02 / About</span>
-          <h2>Teaching, building, <span class="serif-italic">and learning.</span></h2>
+        <div class="head r l">
+          <span class="mono">02 — About</span>
+          <h2>Teaching, building, <span class="serif">and learning.</span></h2>
         </div>
-        <p>I have about 10 years of teaching experience and about 3 years in ICT. Today I teach Computer Technology at St. Columba's Parish School in Upanga, where I also handle the school's ICT work.</p>
-        <p>Alongside teaching, I run WilsonTech, which installs and maintains CCTV systems, and I co-run Duda Safaris Adventures.</p>
-        <p>I am studying for a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide). My focus is on Linux, networking, and keeping systems secure and well documented.</p>
+        <p class="r l" style="--d:.1s">I have about <strong>10 years of teaching experience</strong> and about <strong>3 years in ICT</strong>. Today I teach Computer Technology at St. Columba's Parish School in Upanga, where I also handle the school's ICT work.</p>
+        <p class="r l" style="--d:.2s">Alongside teaching, I run <strong>WilsonTech</strong>, which installs and maintains CCTV systems, and I co-run <strong>Duda Safaris Adventures</strong>.</p>
+        <p class="r l" style="--d:.3s">I am studying for a Bachelor of Applied Science in IT System Administration at Ensign College (BYU-Pathway Worldwide). My focus is on Linux, networking, and keeping systems secure and well documented.</p>
+        <div class="stats">
+          <div class="stat r z" style="--d:.1s"><div class="n" data-count="10">0</div><div class="t">Years teaching</div></div>
+          <div class="stat r z" style="--d:.2s"><div class="n" data-count="3">0</div><div class="t">Years in ICT</div></div>
+          <div class="stat r z" style="--d:.3s"><div class="n" data-count="7">0</div><div class="t">Courses completed</div></div>
+        </div>
       </div>
-      <div class="facts">
+      <div class="facts r rt" style="--d:.2s">
         <ul>
           <li><strong>Location</strong>Dar es Salaam, Tanzania</li>
           <li><strong>Education</strong>BAS in IT System Administration, Ensign College</li>
@@ -323,26 +480,31 @@
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="mono">03 / Skills</span>
-        <h2>Tools I <span class="serif-italic">use.</span></h2>
+      <div class="head r">
+        <span class="mono">03 — Skills</span>
+        <h2>Tools I <span class="serif">use.</span></h2>
       </div>
-      <div class="skills">
-        <div class="skill-box">
+      <div class="skill-grid">
+        <div class="skill r" style="--d:0s">
+          <div class="ico">01</div>
           <h4>Systems & Linux</h4>
           <ul><li>Linux administration</li><li>Bash scripting</li><li>User and group management</li><li>Git</li></ul>
         </div>
-        <div class="skill-box">
+        <div class="skill r" style="--d:.1s">
+          <div class="ico">02</div>
           <h4>Networking</h4>
           <ul><li>Network addressing</li><li>Basic troubleshooting</li><li>Cisco Networking Academy</li></ul>
         </div>
-        <div class="skill-box">
+        <div class="skill r" style="--d:.2s">
+          <div class="ico">03</div>
           <h4>Security & Directory</h4>
           <ul><li>Active Directory</li><li>Vulnerability assessment</li><li>OSHA (NOSCH 1 & 2)</li></ul>
         </div>
-        <div class="skill-box">
+        <div class="skill r" style="--d:.3s">
+          <div class="ico">04</div>
           <h4>Programming & Data</h4>
           <ul><li>Python</li><li>Microsoft SQL Server</li><li>CCTV installation and maintenance</li></ul>
         </div>
@@ -350,42 +512,50 @@
     </div>
   </section>
 
+  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="mono">04 / Experience & training</span>
-        <h2>Where I have <span class="serif-italic">worked and studied.</span></h2>
+      <div class="head r">
+        <span class="mono">04 — Experience & training</span>
+        <h2>Where I have <span class="serif">worked and studied.</span></h2>
       </div>
-      <div class="timeline">
+      <div class="timeline r">
         <div class="item">
           <span class="mono">2023 – Present</span>
-          <div><h4>Computer Technology Teacher, St. Columba's Parish School</h4><p>Teaching Computer Technology and managing the school's ICT work for the last 3 years.</p></div>
+          <h4>Computer Technology Teacher, St. Columba's Parish School</h4>
+          <p>Teaching Computer Technology and managing the school's ICT work for the last 3 years.</p>
         </div>
         <div class="item">
           <span class="mono">Ongoing</span>
-          <div><h4>Founder, WilsonTech</h4><p>CCTV installation and maintenance.</p></div>
+          <h4>Founder, WilsonTech</h4>
+          <p>CCTV installation and maintenance.</p>
         </div>
         <div class="item">
           <span class="mono">Ongoing</span>
-          <div><h4>BAS, IT System Administration, Ensign College</h4><p>Bachelor of Applied Science (BYU-Pathway Worldwide).</p></div>
+          <h4>BAS, IT System Administration, Ensign College</h4>
+          <p>Bachelor of Applied Science (BYU-Pathway Worldwide).</p>
         </div>
         <div class="item">
           <span class="mono">2026</span>
-          <div><h4>Training and certificates</h4><p>Cisco Networking Academy (Network Addressing and Basic Troubleshooting; Network Technician Career Path). LinkedIn Learning: CompTIA Linux+ (XK0-006) Cert Prep, Microsoft SQL Server 2022 Essentials, Claude Code 101. Ensign College Technical Support Engineer program. Python (Coursera).</p></div>
+          <h4>Training and certificates</h4>
+          <p>Cisco Networking Academy (Network Addressing and Basic Troubleshooting; Network Technician Career Path). LinkedIn Learning: CompTIA Linux+ (XK0-006) Cert Prep, Microsoft SQL Server 2022 Essentials, Claude Code 101. Ensign College Technical Support Engineer program. Python (Coursera).</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact">
-    <div class="wrap contact">
-      <div class="sec-head">
-        <span class="mono">05 / Contact</span>
-        <h2>Let's <span class="serif-italic">connect.</span></h2>
-      </div>
-      <p>I am open to conversations about Linux, networking, system administration, and technology teaching.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://www.linkedin.com/in/wilson-marco-43a" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+    <div class="wrap">
+      <div class="cta r z">
+        <div class="cta-inner">
+          <span class="mono" style="color:var(--a)">05 — Contact</span>
+          <h2 style="margin-top:16px">Let's <span class="serif">connect.</span></h2>
+          <p>I am open to conversations about Linux, networking, system administration, and technology teaching.</p>
+          <div class="btns">
+            <a class="btn primary" href="https://www.linkedin.com/in/wilson-marco-43a80b1b4" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -398,6 +568,52 @@
     <span class="mono">Dar es Salaam, Tanzania</span>
   </div>
 </footer>
+
+<script>
+  // Progress bar on scroll
+  const bar = document.getElementById('progress');
+  function updateProgress() {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = (isFinite(pct) ? pct : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  // Spotlight effect that follows the mouse on project cards
+  document.querySelectorAll('.glow').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Count-up numbers
+  function countUp(el) {
+    const target = +el.dataset.count;
+    const dur = 1400;
+    const start = performance.now();
+    function frame(t) {
+      const p = Math.min((t - start) / dur, 1);
+      el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Reveal sections when they scroll into view
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        entry.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
